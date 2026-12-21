@@ -16,6 +16,9 @@ h1{font-size:clamp(2rem,6vw,3.4rem);line-height:1.12;margin:.4rem 0}h2{margin-to
 .tag{display:inline-block;border:1px solid var(--line);border-radius:999px;padding:.1rem .7rem;color:var(--mut);font-size:.85rem;margin:.15rem}
 .note{border-left:4px solid var(--warn);background:var(--panel);padding:1rem;border-radius:0 12px 12px 0;color:var(--mut)}
 footer{border-top:1px solid var(--line);color:var(--mut);padding:1.5rem 1rem;text-align:center}
+footer p{max-width:900px;margin:.45rem auto}
+.authorship{color:var(--ink);font-size:.95rem}
+.rights{font-size:.78rem;color:var(--mut);line-height:1.5}
 button.choice{background:var(--panel);color:var(--ink);border:1px solid var(--line);border-radius:10px;padding:.7rem 1rem;cursor:pointer;min-height:44px;font-size:1rem;margin:.25rem}
 button.choice:hover{border-color:var(--acc)}
 #out{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:1.2rem;margin-top:1rem;min-height:8rem}
