@@ -1,9 +1,15 @@
-# LIVE / LSI — Public web
+# LIVE / LSI — presencia pública
 
-Static public presence for LIVE and LSI. This repository contains only public-facing HTML, CSS and a synthetic browser demonstration.
+Web corporativa de LIVE (Human–Software Synergy Intelligence), página de
+producto de LSI (Live Software Intelligence) y demostración pública
+controlada con datos sintéticos.
 
-- / — LIVE corporate vision
-- /lsi/ — LSI product
-- /demo/ — interactive synthetic demonstration
+Este repositorio contiene **solo** la presencia pública estática. El código
+de LSI, su arquitectura y su desarrollo viven en un repositorio separado con
+acceso controlado; publicar esta web no publica la tecnología.
 
-No LSI backend, private source code, credentials, customer data or real integrations are included. The demo is not a production instance.
+- `/` — LIVE: visión, tesis y propuesta de valor.
+- `/lsi/` — LSI: problema, capacidades y arquitectura conceptual.
+- `/demo/` — demostración interactiva con datos sintéticos que reproduce en
+  el navegador el recorrido funcional validado técnicamente (referencia
+  interna `85a8c3e`). No es un entorno de producción ni usa datos reales.
