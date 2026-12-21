@@ -25,3 +25,8 @@ button.choice:hover{border-color:var(--acc)}
 .verdict{font-weight:800}.bad{color:var(--bad)}.ok{color:var(--ok)}.warn{color:var(--warn)}
 small{color:var(--mut)}ul{padding-left:1.2rem}
 @media(max-width:650px){html{scroll-padding-top:7.5rem}main{padding:1rem .9rem 3rem}.hero{padding:1.6rem 0 1rem}nav{gap:.7rem}}
+.lang-switch{display:inline-flex;align-items:center;gap:.35rem;margin-left:.4rem}
+.lang-label{color:var(--mut);font-size:.85rem}
+.lang-switch button{background:transparent;color:var(--mut);border:1px solid var(--line);border-radius:999px;padding:.35rem .7rem;cursor:pointer;font:inherit;font-size:.85rem;font-weight:700;min-height:36px}
+.lang-switch button:hover{color:var(--ink);border-color:var(--acc)}
+.lang-switch button.active{background:var(--acc);color:#06231d;border-color:var(--acc)}

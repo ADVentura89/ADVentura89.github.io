@@ -3,74 +3,53 @@
 <title>LSI — Demostración sintética</title>
 <meta name="author" content="Ana Ventura">
 <meta name="description" content="Demostración interactiva de LSI con datos sintéticos: cambio, impacto, promesa contradicha, continuidad y simulación.">
-<link rel="stylesheet" href="../assets/style.css"></head><body>
-<header><nav><a class="brand" href="../">LIVE</a><a href="../lsi/">LSI · Producto</a><a href="./">Demo</a><a href="../#contacto">Contacto</a></nav></header>
+<link rel="stylesheet" href="../assets/style.css"></head><body data-title-key="demo.title" data-desc-key="demo.desc">
+<header><nav><a class="brand" href="../">LIVE</a><a href="../lsi/" data-i18n="nav.product">LSI · Producto</a><a href="./" data-i18n="nav.demo">Demo</a><a href="../#contacto" data-i18n="nav.contact">Contacto</a><span class="lang-switch" role="group" aria-label="Idioma"><span class="lang-label" data-i18n="lang.label">Idioma</span><button type="button" data-lang-btn="es" aria-pressed="true" class="active">ES</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></span></nav></header>
 <main>
-<p class="kicker">Demostración · datos sintéticos</p>
-<h1>LSI en acción: Northstar Software</h1>
-<p class="lead">Organización ficticia, producto Orbit Billing. Este recorrido reproduce en el navegador el viaje funcional validado técnicamente en la referencia interna <code>85a8c3e</code>. No hay conexión con sistemas reales ni datos de clientes: todo lo que ves es sintético y determinista.</p>
+<p class="kicker" data-i18n="demo.kicker">Demostración · datos sintéticos</p>
+<h1 data-i18n="demo.h1">LSI en acción: Northstar Software</h1>
+<p class="lead" data-i18n-html="demo.lead">Organización ficticia, producto Orbit Billing. Este recorrido reproduce en el navegador el viaje funcional validado técnicamente en la referencia interna <code>85a8c3e</code>. No hay conexión con sistemas reales ni datos de clientes: todo lo que ves es sintético y determinista.</p>
 
-<h2>1 · ¿Qué ha cambiado?</h2>
-<p>LedgerFlow (el sistema que genera los hechos) registra un cambio de configuración. LSI lo ingiere con procedencia y calcula el impacto solo por enlaces explícitos.</p>
-<button class="choice" onclick="step1()">Registrar cambio de configuración de Bluebird Health</button>
+<h2 data-i18n="demo.s1.h">1 · ¿Qué ha cambiado?</h2>
+<p data-i18n="demo.s1.p">LedgerFlow (el sistema que genera los hechos) registra un cambio de configuración. LSI lo ingiere con procedencia y calcula el impacto solo por enlaces explícitos.</p>
+<button class="choice" data-step="r1" data-i18n="demo.s1.b">Registrar cambio de configuración de Bluebird Health</button>
 
-<h2>2 · Antes de prometer, verificar</h2>
-<p>Ventas quiere prometer: «Bluebird puede exportar con v2». LSI contrasta la afirmación con el conocimiento gobernado y la configuración registrada del cliente.</p>
-<button class="choice" onclick="step2()">Verificar «Bluebird puede exportar con v2»</button>
-<button class="choice" onclick="step2b()">Verificar «Bluebird puede usar pagos con v2»</button>
-<button class="choice" onclick="step2c()">Verificar una capacidad sin evidencia</button>
+<h2 data-i18n="demo.s2.h">2 · Antes de prometer, verificar</h2>
+<p data-i18n="demo.s2.p">Ventas quiere prometer: «Bluebird puede exportar con v2». LSI contrasta la afirmación con el conocimiento gobernado y la configuración registrada del cliente.</p>
+<button class="choice" data-step="r2" data-i18n="demo.s2.b1">Verificar «Bluebird puede exportar con v2»</button>
+<button class="choice" data-step="r2b" data-i18n="demo.s2.b2">Verificar «Bluebird puede usar pagos con v2»</button>
+<button class="choice" data-step="r2c" data-i18n="demo.s2.b3">Verificar una capacidad sin evidencia</button>
 
-<h2>3 · Continuidad: una persona se marcha</h2>
-<p>Si Marta Ruiz (sintética) deja el equipo, ¿qué conocimiento queda sin responsable?</p>
-<button class="choice" onclick="step3()">Simular la salida de Marta Ruiz</button>
+<h2 data-i18n="demo.s3.h">3 · Continuidad: una persona se marcha</h2>
+<p data-i18n="demo.s3.p">Si Marta Ruiz (sintética) deja el equipo, ¿qué conocimiento queda sin responsable?</p>
+<button class="choice" data-step="r3" data-i18n="demo.s3.b">Simular la salida de Marta Ruiz</button>
 
-<h2>4 · Simular antes de decidir</h2>
-<p>¿Qué pasaría si se desactivaran los pagos de Bluebird? La simulación no modifica la realidad registrada.</p>
-<button class="choice" onclick="step4()">Simular desactivación de pagos</button>
+<h2 data-i18n="demo.s4.h">4 · Simular antes de decidir</h2>
+<p data-i18n="demo.s4.p">¿Qué pasaría si se desactivaran los pagos de Bluebird? La simulación no modifica la realidad registrada.</p>
+<button class="choice" data-step="r4" data-i18n="demo.s4.b">Simular desactivación de pagos</button>
 
 <div id="out" aria-live="polite"><p><small>Elige un paso del recorrido. Cada resultado muestra evidencia, procedencia y límites: lo que no consta, LSI lo declara en lugar de inventarlo.</small></p></div>
 
-<div class="note" style="margin-top:2rem"><strong>Qué es y qué no es esta demo:</strong> es una demostración pública controlada del recorrido validado, con datos sintéticos ejecutándose en tu navegador. No es el entorno de producción, no usa conectores reales y no acredita valor empresarial; esa validación, en una organización real, es la fase en curso.</div>
+<div class="note" style="margin-top:2rem" data-i18n-html="demo.note"><strong>Qué es y qué no es esta demo:</strong> es una demostración pública controlada del recorrido validado, con datos sintéticos ejecutándose en tu navegador. No es el entorno de producción, no usa conectores reales y no acredita valor empresarial; esa validación, en una organización real, es la fase en curso.</div>
 </main>
 <footer>
-<p>LSI · Live Software Intelligence — demostración sintética.</p>
-<p><a href="https://www.linkedin.com/in/anadeliaventura/">Contactar con Ana Ventura en LinkedIn</a></p>
-<p class="authorship"><strong>Creado por Ana Ventura</strong> · © 2026 Ana Ventura · Todos los derechos reservados.</p>
-<p class="rights">Los textos, el código de esta web y los materiales originales aquí publicados se ofrecen para consulta. No se autoriza su reproducción, redistribución o explotación comercial sin autorización previa y por escrito de su titular, salvo los usos permitidos por la ley.</p>
+<p data-i18n="demo.footer">LSI · Live Software Intelligence — demostración sintética.</p>
+<p><a href="https://www.linkedin.com/in/anadeliaventura/" data-i18n="footer.linkedin">Contactar con Ana Ventura en LinkedIn</a></p>
+<p class="authorship" data-i18n-html="footer.authorship"><strong>Creado por Ana Ventura</strong> · © 2026 Ana Ventura · Todos los derechos reservados.</p>
+<p class="rights" data-i18n="footer.rights">Los textos, el código de esta web y los materiales originales aquí publicados se ofrecen para consulta. No se autoriza su reproducción, redistribución o explotación comercial sin autorización previa y por escrito de su titular, salvo los usos permitidos por la ley.</p>
 </footer>
+<script src="../assets/i18n.js"></script>
 <script>
-const out=document.getElementById('out');
-function show(h){out.innerHTML=h;out.scrollIntoView({behavior:'smooth',block:'nearest'});}
-function step1(){show(`<h3>Cambio registrado con procedencia</h3>
-<p><strong>Hecho:</strong> configuración de exportación de Bluebird Health = <code>disabled</code>.</p>
-<ul><li>Evento con identificador único y fuente: <code>ledgerflow-config:bluebird-health-config-v11</code></li>
-<li>Conocimiento afectado por enlaces explícitos: capacidad <code>invoice-export</code> para Bluebird Health.</li>
-<li>Contradicción detectada: el registro comercial afirma <code>available</code> (fuente <code>slack:slack-sales-8841</code>). Queda <span class="warn">pendiente de revisión humana</span>; LSI no elige un ganador.</li>
-<li>Relaciones inferidas presentadas como hechos: <strong>0</strong>.</li></ul>`);}
-function step2(){show(`<h3>Verificación de promesa comercial</h3>
-<p>«Bluebird puede exportar con v2» → <span class="verdict bad">CONTRADICHA</span></p>
-<ul><li>Evidencia comercial: exportación <code>available</code> — <code>slack:slack-sales-8841</code></li>
-<li>Evidencia de configuración: exportación <code>disabled</code> — <code>ledgerflow-config:bluebird-health-config-v11</code></li>
-<li>Veredicto y frescura son estados separados: <strong>Contradicha · Vigente</strong>.</li>
-<li>Contradicción comercial prevenida (PCC) registrada una sola vez, auditable y sin duplicar al repetir la verificación.</li></ul>
-<p><strong>No debe presentarse como disponible para Bluebird</strong> hasta modificar y verificar la configuración o adjudicar con evidencia, y reverificar.</p>`);}
-function step2b(){show(`<h3>Verificación de promesa comercial</h3>
-<p>«Bluebird puede usar pagos con v2» → <span class="verdict ok">RESPALDADA</span></p>
-<ul><li>Configuración registrada de pagos: <code>available</code> — <code>ledgerflow-config:bluebird-health-payments-v1</code></li>
-<li>Aclaración de versiones: «v2» es la versión de la capacidad de pagos prometida; «payments-v1» es la versión del registro de configuración citado como evidencia, no la versión de la capacidad.</li>
-<li>Alcance: respaldada solo para Bluebird Health con esta configuración; no se generaliza a otros clientes ni configuraciones.</li>
-<li>Sin contradicción con el conocimiento gobernado para este cliente y configuración.</li></ul>`);}
-function step2c(){show(`<h3>Verificación de promesa comercial</h3>
-<p>Capacidad sin evidencia registrada → <span class="verdict warn">NO DETERMINABLE</span></p>
-<p>LSI se abstiene: no he encontrado evidencias gobernadas que lo respalden ni lo contradigan, así que no puedo confirmar ni descartar. La abstención correcta es un resultado, no un fallo.</p>`);}
-function step3(){show(`<h3>Simulación de salida — hipótesis, no ha ocurrido</h3>
-<ul><li>Conocimiento documentado de Marta Ruiz: permanece, con procedencia e historial.</li>
-<li>Conocimiento que solo consta por Marta (legacy de facturación): queda como <span class="warn">vacío de responsabilidad identificado</span>, acción propuesta: transferir y documentar.</li>
-<li>Sustituto asignado automáticamente: <strong>ninguno</strong>. La asignación sería una decisión humana registrada con motivo y procedencia.</li>
-<li>Realidad registrada modificada por la simulación: <strong>no</strong>.</li></ul>`);}
-function step4(){show(`<h3>Simulación de desactivación de pagos — hipótesis</h3>
-<ul><li>La promesa «Bluebird puede usar pagos con v2», hoy respaldada, pasaría a <span class="bad">contradicha</span> y necesitaría reverificación.</li>
-<li>PCC hipotético = 1, etiquetado como hipotético: <strong>nunca se suma</strong> al PCC real acumulado.</li>
-<li>Hechos, hipótesis y consecuencias se muestran en planos separados; la realidad registrada queda intacta.</li></ul>`);}
+(function(){
+var out=document.getElementById('out'),currentStep=null;
+function render(scroll){
+  out.innerHTML=window.LSI_I18N.t(currentStep?('demo.'+currentStep):'demo.out.initial');
+  if(scroll)out.scrollIntoView({behavior:'smooth',block:'nearest'});
+}
+document.querySelectorAll('[data-step]').forEach(function(b){
+  b.addEventListener('click',function(){currentStep=b.dataset.step;render(true);});
+});
+document.addEventListener('lsi:langchange',function(){render(false);});
+})();
 </script>
 </body></html>
