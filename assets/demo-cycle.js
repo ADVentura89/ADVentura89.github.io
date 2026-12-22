@@ -85,9 +85,17 @@
       formDisabled: done
     };
   }
+  /* Selecting a different decision must not inherit the previous
+     justification: clear it so a fresh rationale is required. The
+     append-only history keeps the justification already recorded. */
+  function draftForOption(draft, option) {
+    var changed = !!draft.option && draft.option !== option;
+    return { option: option, responsible: draft.responsible,
+      justification: changed ? "" : draft.justification };
+  }
   var api = { KEY: KEY, EVIDENCE: EVIDENCE, initialState: initialState,
     adjudicate: adjudicate, applyConfigChange: applyConfigChange,
-    reverify: reverify, uiState: uiState };
+    reverify: reverify, uiState: uiState, draftForOption: draftForOption };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") return;
 
@@ -100,13 +108,19 @@
   function load() {
     try {
       var raw = localStorage.getItem(KEY);
-      if (raw) { var s = JSON.parse(raw); if (s && s.history) return s; }
+      if (raw) {
+        var s = JSON.parse(raw);
+        if (s && s.history) return { state: s, restored: true };
+      }
     } catch (e) {}
-    return initialState(new Date().toISOString());
+    return { state: initialState(new Date().toISOString()), restored: false };
   }
   function save(s) { try { localStorage.setItem(KEY, JSON.stringify(s)); } catch (e) {} }
 
-  var state = load(); save(state);
+  /* A returning visitor must be told a saved cycle exists; a first visit
+     shows no notice and stores nothing until the first recorded action. */
+  var loaded = load();
+  var state = loaded.state, restored = loaded.restored;
   var root = document.getElementById("exec-cycle");
   if (!root) return;
   var draft = { option: "", responsible: "", justification: "" };
@@ -147,8 +161,18 @@
         (draft.option === o ? " checked" : "") + (done ? " disabled" : "") +
         "> " + esc(t("exec.option." + o)) + "</label>";
     }).join("");
+    var restoredHtml = "";
+    if (restored) {
+      var last = state.history[state.history.length - 1];
+      var when = last && last.ts ? new Date(last.ts).toLocaleString(
+        window.LSI_I18N && window.LSI_I18N.lang === "en" ? "en-GB" : "es-ES") : "";
+      restoredHtml = "<p class='note' role='status'>" + esc(t("exec.restored")
+        .replace("{status}", t(done ? "exec.restored.done" : "exec.restored.in-progress"))
+        .replace("{date}", when)) + "</p>";
+    }
     root.innerHTML =
-      "<h2>" + esc(t("exec.h")) + "</h2><p>" + t("exec.intro") + "</p>" +
+      "<h2>" + esc(t("exec.h")) + "</h2>" + restoredHtml +
+      "<p>" + t("exec.intro") + "</p>" +
       "<p>" + esc(t("exec.claim")) + " → " + verdictLabel() + "</p>" +
       "<ul><li>" + esc(t("exec.ev.commercial")) +
         " <code>available</code> — <code>slack:slack-sales-8841</code></li>" +
@@ -192,6 +216,18 @@
     if (just) draft.justification = just.value.trim();
   }
   function bind() {
+    if (root.querySelectorAll) {
+      root.querySelectorAll("input[name='exec-option']").forEach(function (radio) {
+        radio.addEventListener("change", function () {
+          var resp = document.getElementById("exec-responsible");
+          var just = document.getElementById("exec-justification");
+          if (resp) draft.responsible = resp.value.trim();
+          if (just) draft.justification = just.value.trim();
+          draft = draftForOption(draft, radio.value);
+          if (just) just.value = draft.justification;
+        });
+      });
+    }
     var adj = document.getElementById("exec-adjudicate");
     if (adj) adj.addEventListener("click", function () {
       readDraft();
@@ -215,7 +251,7 @@
     var rs = document.getElementById("exec-reset");
     if (rs) rs.addEventListener("click", function () {
       try { localStorage.removeItem(KEY); } catch (e) {}
-      state = initialState(new Date().toISOString()); save(state);
+      state = initialState(new Date().toISOString()); restored = false;
       draft = { option: "", responsible: "", justification: "" }; errorKey = "";
       render();
     });
