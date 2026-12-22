@@ -120,6 +120,7 @@ CHECKS = [
     ("authorship signature experience", "experience", "present", "© 2026 Ana Ventura"),
     # Forbidden stale / over-claiming text, checked on every route incl. README.
     ("no internal commit reference", "all", "absent", "85a8c3e"),
+    ("no GitHub profile shown", "all", "absent", "github.com/ADVentura89"),
     ("no value-test invitation ES", "all", "absent", "prueba de valor"),
     ("no value-test invitation EN", "all", "absent", "value test, contact"),
     ("no present-tense orchestration ES", "all", "absent", "Orquesta modelos"),

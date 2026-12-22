@@ -23,7 +23,6 @@ es:{
 "live.note":"<strong>Estado, sin adornos:</strong> LSI es hoy un prototipo funcional integrado y validado técnicamente con datos sintéticos. La validación de valor en una organización real aún no se ha realizado; no afirmamos clientes, ahorros ni resultados empresariales que aún no se han demostrado.",
 "live.contact.h":"Autoría",
 "live.contact.p":"Página de presentación del proyecto LIVE / LSI, creado por Ana Ventura. En esta fase no se ofrecen pilotos ni servicios comerciales.",
-"live.contact.channel":"Identificación y autoría: ",
 "live.footer":"LIVE · Human–Software Synergy Intelligence — LSI · Live Software Intelligence. Demostración con datos sintéticos; no es un entorno de producción.",
 "footer.authorship":"<strong>Creado por Ana Ventura</strong> · © 2026 Ana Ventura · Todos los derechos reservados. · <a href=\"https://www.linkedin.com/in/anadeliaventura/\">LinkedIn</a>",
 "footer.rights":"Los textos, el código de esta web y los materiales originales aquí publicados se ofrecen para consulta. No se autoriza su reproducción, redistribución o explotación comercial sin autorización previa y por escrito de su titular, salvo los usos permitidos por la ley.",
@@ -50,7 +49,7 @@ es:{
 "lsi.demo.cta":"Abrir la demo sintética",
 "lsi.note":"<strong>Alcance honesto:</strong> prototipo funcional validado técnicamente con datos sintéticos; sin conectores corporativos activos ni validación empresarial todavía. La validación de valor medible en una organización real aún no se ha realizado.",
 "lsi.contact.h":"Autoría",
-"lsi.contact.p":"Página de presentación del proyecto LIVE / LSI. Autoría e identificación de Ana Ventura: ",
+"lsi.contact.p":"Página de presentación del proyecto LIVE / LSI, creado por Ana Ventura. En esta fase no se ofrecen pilotos ni servicios comerciales.",
 "lsi.footer":"LSI · Live Software Intelligence — primera materialización de LIVE, en desarrollo. Demostración con datos sintéticos.",
 
 "demo.title":"LSI — Recorrido sintético completo",
@@ -143,7 +142,6 @@ en:{
 "live.note":"<strong>Status, without embellishment:</strong> LSI is today an integrated functional prototype, technically validated with synthetic data. Validation of its value in a real organisation has not yet been carried out; we do not claim customers, savings or business results that have not yet been demonstrated.",
 "live.contact.h":"Authorship",
 "live.contact.p":"Presentation page for the LIVE / LSI project, created by Ana Ventura. No pilots or commercial services are offered at this stage.",
-"live.contact.channel":"Identification and authorship: ",
 "live.footer":"LIVE · Human–Software Synergy Intelligence — LSI · Live Software Intelligence. Demonstration with synthetic data; this is not a production environment.",
 "footer.authorship":"<strong>Created by Ana Ventura</strong> · © 2026 Ana Ventura · All rights reserved. · <a href=\"https://www.linkedin.com/in/anadeliaventura/\">LinkedIn</a>",
 "footer.rights":"The texts, the code of this website and the original materials published here are offered for consultation. Their reproduction, redistribution or commercial exploitation is not authorised without the rights holder's prior written authorisation, except for uses permitted by law.",
@@ -170,7 +168,7 @@ en:{
 "lsi.demo.cta":"Open the synthetic demo",
 "lsi.note":"<strong>Honest scope:</strong> a functional prototype technically validated with synthetic data; no active corporate connectors and no enterprise validation yet. Validation of measurable value in a real organisation has not yet been carried out.",
 "lsi.contact.h":"Authorship",
-"lsi.contact.p":"Presentation page for the LIVE / LSI project. Authorship and identification of Ana Ventura: ",
+"lsi.contact.p":"Presentation page for the LIVE / LSI project, created by Ana Ventura. No pilots or commercial services are offered at this stage.",
 "lsi.footer":"LSI · Live Software Intelligence — first materialisation of LIVE, in development. Demonstration with synthetic data.",
 
 "demo.title":"LSI — Complete synthetic walkthrough",
