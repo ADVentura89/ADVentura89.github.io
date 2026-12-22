@@ -3,33 +3,50 @@
    State persists in localStorage; explicit reset clears it. Synthetic only. */
 (function () {
   "use strict";
-  var KEY = "lsi-demo-cycle-v1";
+  var KEY = "lsi-demo-cycle-v2";
   var EVIDENCE = ["slack:slack-sales-8841", "ledgerflow-config:bluebird-health-config-v11"];
 
   function initialState(now) {
     return {
       configVersion: 11, configValue: "disabled",
       verdict: "contradicted", freshness: "current", pcc: 1,
-      decision: null,
+      decision: null, riskAssumed: false, incidents: 0,
       history: [{ type: "contradiction", ts: now, evidence: EVIDENCE.slice() }]
     };
   }
+  var OPTIONS = ["no-promise", "promise-anyway", "escalate"];
   function adjudicate(state, input, now) {
-    if (!input || !input.option || !input.responsible || !input.justification) {
+    if (!input || OPTIONS.indexOf(input.option) < 0 || !input.responsible || !input.justification) {
       return { ok: false, error: "missing-fields" };
     }
-    if (state.decision) return { ok: false, error: "already-decided" };
+    if (state.verdict === "supported" && state.freshness === "current") {
+      return { ok: false, error: "cycle-closed" };
+    }
+    var previous = state.decision ? state.decision.option : null;
     state.decision = {
       option: input.option, responsible: input.responsible,
       justification: input.justification, ts: now, evidence: EVIDENCE.slice()
     };
+    state.riskAssumed = input.option === "promise-anyway";
+    /* Append-only: changing the decision adds history, never rewrites it. */
     state.history.push({ type: "decision", ts: now, option: input.option,
-      responsible: input.responsible, justification: input.justification,
-      evidence: EVIDENCE.slice() });
+      previousOption: previous, responsible: input.responsible,
+      justification: input.justification, evidence: EVIDENCE.slice() });
+    if (input.option === "promise-anyway") {
+      /* Promising against evidence is recorded as an incident; it does not
+         whiten the claim: verdict stays contradicted, PCC unchanged. */
+      state.incidents = (state.incidents || 0) + 1;
+      state.verdict = "contradicted";
+      state.history.push({ type: "incident", ts: now, option: input.option,
+        responsible: input.responsible, evidence: EVIDENCE.slice() });
+    }
     return { ok: true };
   }
   function applyConfigChange(state, now) {
     if (!state.decision) return { ok: false, error: "decision-required" };
+    /* The decision governs: only "no-promise" may proceed to fix + re-verify. */
+    if (state.decision.option === "promise-anyway") return { ok: false, error: "risk-assumed-blocks-change" };
+    if (state.decision.option === "escalate") return { ok: false, error: "escalated-blocks-change" };
     if (state.configVersion !== 11) return { ok: false, error: "already-applied" };
     state.configVersion = 12; state.configValue = "enabled";
     /* Freshness changes; verdict does NOT become supported automatically. */
@@ -41,6 +58,9 @@
   function reverify(state, now) {
     if (state.freshness !== "needs-reverification") {
       return { ok: false, error: "not-needed" };
+    }
+    if (!state.decision || state.decision.option !== "no-promise") {
+      return { ok: false, error: "decision-blocks-reverification" };
     }
     state.verdict = state.configValue === "enabled" ? "supported" : "contradicted";
     state.freshness = "current";
@@ -91,6 +111,8 @@
         extra = " — " + esc(t("exec.option." + h.option)) + " · " +
           esc(h.responsible) + ": «" + esc(h.justification) + "»";
       }
+      if (h.type === "incident") extra = " — " + esc(h.responsible || "");
+      if (h.type === "decision" && h.previousOption) extra += " (" + esc(t("exec.supersedes")) + " " + esc(t("exec.option." + h.previousOption)) + ")";
       if (h.type === "reverification") extra = " → " + esc(t("exec.verdict." + h.verdict));
       return "<li><strong>" + esc(t("exec.event." + h.type)) + "</strong> · " +
         esc(when) + extra + "<br><small>" + esc((h.evidence || []).join(" · ")) +
@@ -99,11 +121,13 @@
   }
   function render() {
     var decided = !!state.decision;
+    var canChange = decided && state.decision.option === "no-promise" && !changed;
+    var canReverify = state.freshness === "needs-reverification" && decided && state.decision.option === "no-promise";
     var changed = state.configVersion === 12;
     var done = state.freshness === "current" && state.verdict === "supported";
     var opts = ["no-promise", "promise-anyway", "escalate"].map(function (o) {
       return "<label class='exec-opt'><input type='radio' name='exec-option' value='" + o + "'" +
-        (draft.option === o ? " checked" : "") + (decided ? " disabled" : "") +
+        (draft.option === o ? " checked" : "") + (done ? " disabled" : "") +
         "> " + esc(t("exec.option." + o)) + "</label>";
     }).join("");
     root.innerHTML =
@@ -119,21 +143,23 @@
       opts +
       "<label>" + esc(t("exec.responsible")) +
       " <input type='text' id='exec-responsible' value='" + esc(draft.responsible) + "'" +
-      (decided ? " disabled" : "") + "></label>" +
+      (done ? " disabled" : "") + "></label>" +
       "<label>" + esc(t("exec.justification")) +
       " <textarea id='exec-justification' rows='2'" + (decided ? " disabled" : "") +
       ">" + esc(draft.justification) + "</textarea></label>" +
       (errorKey ? "<p class='warn' role='alert'>" + esc(t(errorKey)) + "</p>" : "") +
       "<button type='button' class='btn' id='exec-adjudicate'" +
-      (decided ? " disabled" : "") + ">" + esc(t("exec.adjudicate")) + "</button></fieldset>" +
+      (done ? " disabled" : "") + ">" + esc(t(decided ? "exec.change-decision" : "exec.adjudicate")) + "</button></fieldset>" +
       "<div class='exec-actions'>" +
       "<button type='button' class='choice' id='exec-change'" +
-      (!decided || changed ? " disabled" : "") + ">" + esc(t("exec.change")) + "</button>" +
+      (!canChange ? " disabled" : "") + ">" + esc(t("exec.change")) + "</button>" +
       "<button type='button' class='choice' id='exec-reverify'" +
-      (state.freshness !== "needs-reverification" ? " disabled" : "") + ">" +
+      (!canReverify ? " disabled" : "") + ">" +
       esc(t("exec.reverify")) + "</button>" +
       "<button type='button' class='choice' id='exec-reset'>" +
       esc(t("exec.reset")) + "</button></div>" +
+      (state.riskAssumed ? "<p class='warn' role='alert'>" + esc(t("exec.risk-note")) + "</p>" : "") +
+      (decided && state.decision.option === "escalate" ? "<p class='warn'>" + esc(t("exec.escalate-note")) + "</p>" : "") +
       (changed && !done ? "<p class='warn'>" + esc(t("exec.needs-note")) + "</p>" : "") +
       (done ? "<p class='ok'>" + esc(t("exec.done-note")) + "</p>" : "") +
       "<h3>" + esc(t("exec.history.h")) + "</h3>" + historyHtml() +

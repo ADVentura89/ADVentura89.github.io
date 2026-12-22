@@ -75,7 +75,11 @@ CHECKS = [
     ("executable cycle EN", "i18n", "present", "Executable cycle: decision and re-verification"),
     ("needs re-verification ES", "i18n", "present", "Necesita reverificación"),
     ("needs re-verification EN", "i18n", "present", "Needs re-verification"),
-    ("localStorage persistence", "cycle", "present", "lsi-demo-cycle-v1"),
+    ("localStorage persistence", "cycle", "present", "lsi-demo-cycle-v2"),
+    ("decision governs change", "cycle", "present", "risk-assumed-blocks-change"),
+    ("escalation blocks change", "cycle", "present", "escalated-blocks-change"),
+    ("risk note ES", "i18n", "present", "Riesgo asumido"),
+    ("risk note EN", "i18n", "present", "Risk assumed"),
     ("no auto-supported guard", "cycle", "present", "needs-reverification"),
     # Forbidden stale / over-claiming text, checked on every route.
     ("no internal commit reference", "all", "absent", "85a8c3e"),
