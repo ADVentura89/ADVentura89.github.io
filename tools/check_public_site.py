@@ -138,6 +138,8 @@ CHECKS = [
     ("CTA experience lsi EN", "i18n", "present", "Try LIVE Experience"),
     ("CTA experience demo i18n", "demo", "present", 'data-i18n="demo.experience.cta"'),
     ("CTA experience demo EN", "i18n", "present", "Enter LIVE Experience · Explore Northstar"),
+    ("assets version j home", "home", "present", "assets/i18n.js?v=20261222j"),
+    ("assets version j demo", "demo", "present", "assets/i18n.js?v=20261222j"),
     ("saved-cycle reset visible in notice", "cycle", "present", "exec-reset-top"),
     ("IP footer not redundant long notice", "all", "absent", "elementos originales sin autorización previa y expresa de Ana Ventura, salvo los usos permitidos"),
     # Forbidden stale / over-claiming text, checked on every route incl. README.
