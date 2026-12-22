@@ -62,7 +62,7 @@ es:{
 
 "demo.title":"LSI — Recorrido sintético completo",
 "demo.desc":"Recorrido guiado de LSI con datos sintéticos: fragmentación, cambio, comprensión, consecuencias, decisión, verificación, continuidad, simulación y abstención.",
-"demo.kicker":"Demostración guiada · datos sintéticos",
+"demo.kicker":"Demostración guiada · datos sintéticos","demo.journey.aria":"Recorrido",
 "demo.h1":"De la fragmentación a la inteligencia conectada. Una transformación demostrada en sintético",
 "demo.lead":"Organización ficticia <strong>Northstar Software</strong>, producto ficticio <strong>Orbit Billing</strong> y cliente ficticio <strong>Bluebird Health</strong>. Nueve pasos muestran el recorrido completo: la fragmentación, el cambio, la comprensión, las consecuencias, la decisión humana, la verificación posterior, la continuidad, la simulación y la abstención.",
 "demo.scope":"<strong>Alcance exacto:</strong> este recorrido demuestra el mecanismo de principio a fin con datos sintéticos y deterministas en tu navegador, sin modelos de IA ni sistemas reales. No demuestra esa transformación en una organización real: esa validación empresarial aún no se ha realizado.",
