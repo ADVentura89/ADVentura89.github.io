@@ -166,9 +166,10 @@
       var last = state.history[state.history.length - 1];
       var when = last && last.ts ? new Date(last.ts).toLocaleString(
         window.LSI_I18N && window.LSI_I18N.lang === "en" ? "en-GB" : "es-ES") : "";
-      restoredHtml = "<p class='note' role='status'>" + esc(t("exec.restored")
+      restoredHtml = "<div class='note' role='status'><p>" + esc(t("exec.restored")
         .replace("{status}", t(done ? "exec.restored.done" : "exec.restored.in-progress"))
-        .replace("{date}", when)) + "</p>";
+        .replace("{date}", when)) + "</p><button type='button' class='btn' id='exec-reset-top'>" +
+        esc(t("exec.reset")) + "</button></div>";
     }
     root.innerHTML =
       "<h2>" + esc(t("exec.h")) + "</h2>" + restoredHtml +
@@ -248,13 +249,16 @@
       if (reverify(state, new Date().toISOString()).ok) save(state);
       render();
     });
-    var rs = document.getElementById("exec-reset");
-    if (rs) rs.addEventListener("click", function () {
+    var doReset = function () {
       try { localStorage.removeItem(KEY); } catch (e) {}
       state = initialState(new Date().toISOString()); restored = false;
       draft = { option: "", responsible: "", justification: "" }; errorKey = "";
       render();
-    });
+    };
+    var rs = document.getElementById("exec-reset");
+    if (rs) rs.addEventListener("click", doReset);
+    var rsTop = document.getElementById("exec-reset-top");
+    if (rsTop) rsTop.addEventListener("click", doReset);
   }
   document.addEventListener("lsi:langchange", function () { readDraft(); render(); });
   render();
