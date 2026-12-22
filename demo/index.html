@@ -2,35 +2,32 @@
 <html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>LSI — Demostración sintética</title>
 <meta name="author" content="Ana Ventura">
-<meta name="description" content="Demostración interactiva de LSI con datos sintéticos: cambio, impacto, promesa contradicha, continuidad y simulación.">
+<meta name="description" content="Recorrido guiado de LSI con datos sintéticos: enfermedad, cambio, comprensión, consecuencias, decisión, verificación, continuidad, simulación y abstención.">
 <link rel="stylesheet" href="../assets/style.css"></head><body data-title-key="demo.title" data-desc-key="demo.desc">
 <header><nav><a class="brand" href="../">LIVE</a><a href="../lsi/" data-i18n="nav.product">LSI · Producto</a><a href="./" data-i18n="nav.demo">Demo</a><a href="../#contacto" data-i18n="nav.contact">Contacto</a><span class="lang-switch" role="group" aria-label="Idioma"><span class="lang-label" data-i18n="lang.label">Idioma</span><button type="button" data-lang-btn="es" aria-pressed="true" class="active">ES</button><button type="button" data-lang-btn="en" aria-pressed="false">EN</button></span></nav></header>
 <main>
 <p class="kicker" data-i18n="demo.kicker">Demostración · datos sintéticos</p>
-<h1 data-i18n="demo.h1">LSI en acción: Northstar Software</h1>
-<p class="lead" data-i18n-html="demo.lead">Organización ficticia (Northstar Software), producto ficticio Orbit Billing y cliente ficticio Bluebird Health. Este recorrido reproduce en el navegador un viaje funcional validado técnicamente con datos sintéticos. No hay conexión con sistemas reales ni datos de clientes: todo lo que ves es sintético y determinista, sin modelos de IA.</p>
-
-<h2 data-i18n="demo.s1.h">1 · ¿Qué ha cambiado?</h2>
-<p data-i18n="demo.s1.p">LedgerFlow (sistema ficticio que genera los hechos de la demo) registra un cambio de configuración. En esta demostración, LSI lo ingiere con procedencia y calcula el impacto solo por enlaces explícitos.</p>
-<button class="choice" data-step="r1" data-i18n="demo.s1.b">Registrar cambio de configuración de Bluebird Health (cliente ficticio)</button>
-
-<h2 data-i18n="demo.s2.h">2 · Antes de prometer, verificar</h2>
-<p data-i18n="demo.s2.p">Ventas quiere prometer: «Bluebird puede exportar con v2». Bluebird Health es un cliente ficticio. En la demo, LSI contrasta la afirmación con el conocimiento gobernado y la configuración registrada de ese cliente ficticio.</p>
-<button class="choice" data-step="r2" data-i18n="demo.s2.b1">Verificar «Bluebird puede exportar con v2»</button>
-<button class="choice" data-step="r2b" data-i18n="demo.s2.b2">Verificar «Bluebird puede usar pagos con v2»</button>
-<button class="choice" data-step="r2c" data-i18n="demo.s2.b3">Verificar una capacidad sin evidencia</button>
-
-<h2 data-i18n="demo.s3.h">3 · Continuidad: una persona se marcha</h2>
-<p data-i18n="demo.s3.p">Si Marta Ruiz (sintética) deja el equipo, ¿qué conocimiento queda sin responsable?</p>
-<button class="choice" data-step="r3" data-i18n="demo.s3.b">Simular la salida de Marta Ruiz</button>
-
-<h2 data-i18n="demo.s4.h">4 · Simular antes de decidir</h2>
-<p data-i18n="demo.s4.p">¿Qué pasaría si se desactivaran los pagos de Bluebird Health (cliente ficticio)? La simulación no modifica la realidad registrada.</p>
-<button class="choice" data-step="r4" data-i18n="demo.s4.b">Simular desactivación de pagos</button>
-
-<div id="out" aria-live="polite"><p><small>Elige un paso del recorrido. Cada resultado muestra evidencia, procedencia y límites: lo que no consta, LSI lo declara en lugar de inventarlo.</small></p></div>
-
-<div class="note" style="margin-top:2rem" data-i18n-html="demo.note"><strong>Qué es y qué no es esta demo:</strong> es una demostración pública controlada del recorrido validado, con datos sintéticos ejecutándose en tu navegador. No es el entorno de producción, no usa conectores reales y no acredita valor empresarial; esa validación, en una organización real, aún no se ha realizado.</div>
+<h1 data-i18n="demo.h1">Del síntoma a la cura, demostrado en sintético</h1>
+<p class="lead" data-i18n-html="demo.lead">Bluebird Health, cliente ficticio Bluebird Health. Recorrido guiado sintético en nueve pasos.</p>
+<div class="note" data-i18n-html="demo.scope">Datos sintéticos; sin validación empresarial.</div>
+<nav class="journey-nav" aria-label="Recorrido">
+<button type="button" class="journey-step" data-journey="1"><span>1</span><small data-i18n="demo.nav1"></small></button>
+<button type="button" class="journey-step" data-journey="2"><span>2</span><small data-i18n="demo.nav2"></small></button>
+<button type="button" class="journey-step" data-journey="3"><span>3</span><small data-i18n="demo.nav3"></small></button>
+<button type="button" class="journey-step" data-journey="4"><span>4</span><small data-i18n="demo.nav4"></small></button>
+<button type="button" class="journey-step" data-journey="5"><span>5</span><small data-i18n="demo.nav5"></small></button>
+<button type="button" class="journey-step" data-journey="6"><span>6</span><small data-i18n="demo.nav6"></small></button>
+<button type="button" class="journey-step" data-journey="7"><span>7</span><small data-i18n="demo.nav7"></small></button>
+<button type="button" class="journey-step" data-journey="8"><span>8</span><small data-i18n="demo.nav8"></small></button>
+<button type="button" class="journey-step" data-journey="9"><span>9</span><small data-i18n="demo.nav9"></small></button>
+</nav>
+<p class="journey-progress" id="journey-progress" aria-live="polite"></p>
+<div id="out" class="journey-panel" aria-live="polite"></div>
+<div class="journey-controls">
+<button type="button" class="choice" id="journey-prev" data-i18n="demo.prev">← Anterior</button>
+<button type="button" class="btn" id="journey-next" data-i18n="demo.next">Siguiente paso →</button>
+</div>
+<div class="note" style="margin-top:2rem" data-i18n-html="demo.note">Demostración sintética; no acredita valor empresarial.</div>
 </main>
 <footer>
 <p data-i18n="demo.footer">LSI · Live Software Intelligence — demostración sintética.</p>
@@ -41,15 +38,23 @@
 <script src="../assets/i18n.js"></script>
 <script>
 (function(){
-var out=document.getElementById('out'),currentStep=null;
-function render(scroll){
-  out.innerHTML=window.LSI_I18N.t(currentStep?('demo.'+currentStep):'demo.out.initial');
-  if(scroll)out.scrollIntoView({behavior:'smooth',block:'nearest'});
+var out=document.getElementById('out'),progress=document.getElementById('journey-progress'),step=1,total=9;
+var prev=document.getElementById('journey-prev'),next=document.getElementById('journey-next');
+function render(){
+  out.innerHTML=window.LSI_I18N.t('demo.step'+step);
+  progress.textContent=window.LSI_I18N.t('demo.progress').replace('{n}',step).replace('{total}',total);
+  document.querySelectorAll('[data-journey]').forEach(function(b){
+    var on=Number(b.dataset.journey)===step;
+    b.classList.toggle('active',on);b.setAttribute('aria-current',on?'step':'false');
+  });
+  prev.disabled=step===1;
+  next.textContent=window.LSI_I18N.t(step===total?'demo.restart':'demo.next');
 }
-document.querySelectorAll('[data-step]').forEach(function(b){
-  b.addEventListener('click',function(){currentStep=b.dataset.step;render(true);});
-});
-document.addEventListener('lsi:langchange',function(){render(false);});
+document.querySelectorAll('[data-journey]').forEach(function(b){b.addEventListener('click',function(){step=Number(b.dataset.journey);render();out.scrollIntoView({behavior:'smooth',block:'nearest'});});});
+prev.addEventListener('click',function(){if(step>1){step--;render();}});
+next.addEventListener('click',function(){step=step===total?1:step+1;render();out.scrollIntoView({behavior:'smooth',block:'nearest'});});
+document.addEventListener('lsi:langchange',render);
+render();
 })();
 </script>
 </body></html>
