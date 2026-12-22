@@ -70,8 +70,24 @@
     return { ok: true };
   }
 
+  /* Single source of truth for which controls render enabled. */
+  function uiState(state) {
+    var decided = !!state.decision;
+    var changed = state.configVersion === 12;
+    var done = state.freshness === "current" && state.verdict === "supported";
+    return {
+      decided: decided, changed: changed, done: done,
+      canChange: decided && state.decision.option === "no-promise" && !changed,
+      canReverify: state.freshness === "needs-reverification" && decided &&
+        state.decision.option === "no-promise",
+      /* Justification stays editable while changing a decision; only a
+         closed cycle disables the form. */
+      formDisabled: done
+    };
+  }
   var api = { KEY: KEY, EVIDENCE: EVIDENCE, initialState: initialState,
-    adjudicate: adjudicate, applyConfigChange: applyConfigChange, reverify: reverify };
+    adjudicate: adjudicate, applyConfigChange: applyConfigChange,
+    reverify: reverify, uiState: uiState };
   if (typeof module !== "undefined" && module.exports) { module.exports = api; }
   if (typeof document === "undefined") return;
 
@@ -123,11 +139,9 @@
     }).join("") + "</ol>";
   }
   function render() {
-    var decided = !!state.decision;
-    var changed = state.configVersion === 12;
-    var canChange = decided && state.decision.option === "no-promise" && !changed;
-    var canReverify = state.freshness === "needs-reverification" && decided && state.decision.option === "no-promise";
-    var done = state.freshness === "current" && state.verdict === "supported";
+    var ui = uiState(state);
+    var decided = ui.decided, changed = ui.changed, done = ui.done;
+    var canChange = ui.canChange, canReverify = ui.canReverify;
     var opts = ["no-promise", "promise-anyway", "escalate"].map(function (o) {
       return "<label class='exec-opt'><input type='radio' name='exec-option' value='" + o + "'" +
         (draft.option === o ? " checked" : "") + (done ? " disabled" : "") +
