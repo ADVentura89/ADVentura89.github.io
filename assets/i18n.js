@@ -189,7 +189,7 @@ en:{
 
 "demo.title":"LSI — Complete synthetic walkthrough",
 "demo.desc":"Guided LSI walkthrough with synthetic data: fragmentation, change, understanding, consequences, decision, verification, continuity, simulation and abstention.",
-"demo.kicker":"Guided demonstration · synthetic data",
+"demo.kicker":"Guided demonstration · synthetic data","demo.journey.aria":"Walkthrough",
 "demo.h1":"From fragmentation to connected intelligence. A transformation demonstrated in synthetic form",
 "demo.lead":"Fictional organisation <strong>Northstar Software</strong>, fictional <strong>Orbit Billing</strong> product and fictional customer <strong>Bluebird Health</strong>. Nine steps show the complete journey: fragmentation, change, understanding, consequences, the human decision, subsequent verification, continuity, simulation and abstention.",
 "demo.scope":"<strong>Exact scope:</strong> this walkthrough demonstrates the mechanism end to end with synthetic, deterministic data in your browser, with no AI models or real systems. It does not demonstrate that transformation in a real organisation; enterprise validation has not yet been carried out.",
@@ -287,6 +287,7 @@ function apply(lang,updateUrl){
   if(tk)document.title=t(tk);
   if(dk){var m=document.querySelector('meta[name="description"]');if(m)m.setAttribute("content",t(dk));}
   document.querySelectorAll("[data-i18n]").forEach(function(el){el.textContent=t(el.dataset.i18n);});
+  document.querySelectorAll("[data-i18n-aria]").forEach(function(el){el.setAttribute("aria-label",t(el.dataset.i18nAria));});
   document.querySelectorAll("[data-i18n-html]").forEach(function(el){el.innerHTML=t(el.dataset.i18nHtml);});
   document.querySelectorAll("[data-lang-btn]").forEach(function(b){
     var on=b.dataset.langBtn===current;
@@ -299,10 +300,12 @@ function apply(lang,updateUrl){
   document.dispatchEvent(new CustomEvent("lsi:langchange",{detail:{lang:current}}));
 }
 window.LSI_I18N={t:t,apply:apply,get lang(){return current;}};
-document.addEventListener("DOMContentLoaded",function(){
+function init(){
   document.querySelectorAll("[data-lang-btn]").forEach(function(b){
-    b.addEventListener("click",function(){apply(b.dataset.langBtn);});
+    if(!b.dataset.langBound){b.dataset.langBound="1";b.addEventListener("click",function(){apply(b.dataset.langBtn);});}
   });
   apply(initial());
-});
+}
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",init);
+init();
 })();
