@@ -1,0 +1,166 @@
+#!/usr/bin/env python3
+"""Verify the public LIVE/LSI site independently of whoever deployed it.
+
+Downloads the three public routes plus assets/i18n.js with cache-busting,
+checks HTTP status, key factual claims (ES/EN), forbidden stale claims,
+the ES/EN selector and authorship signature, and — when a local checkout
+of the expected commit is available — that the served bytes match the
+repository files exactly (sha256). Exit code is non-zero on any failure.
+
+Usage:
+  python3 tools/check_public_site.py --expected-commit <sha> [--local-root .]
+  python3 tools/check_public_site.py --base-url http://127.0.0.1:8000 --local-root .
+"""
+from __future__ import annotations
+
+import argparse
+import hashlib
+import json
+import sys
+import time
+import urllib.error
+import urllib.request
+from pathlib import Path
+
+ROUTES = {
+    "home": ("", "index.html"),
+    "lsi": ("lsi/", "lsi/index.html"),
+    "demo": ("demo/", "demo/index.html"),
+    "i18n": ("assets/i18n.js", "assets/i18n.js"),
+}
+
+# (criterion, route-or-'all', kind, needle)  kind: present | absent
+CHECKS = [
+    ("selector ES present", "home", "present", 'data-lang-btn="es"'),
+    ("selector EN present", "home", "present", 'data-lang-btn="en"'),
+    ("selector ES present", "lsi", "present", 'data-lang-btn="es"'),
+    ("selector EN present", "lsi", "present", 'data-lang-btn="en"'),
+    ("selector ES present", "demo", "present", 'data-lang-btn="es"'),
+    ("selector EN present", "demo", "present", 'data-lang-btn="en"'),
+    ("authorship signature ES", "home", "present", "© 2026 Ana Ventura"),
+    ("authorship signature ES", "lsi", "present", "© 2026 Ana Ventura"),
+    ("authorship signature ES", "demo", "present", "© 2026 Ana Ventura"),
+    ("authorship signature EN", "i18n", "present", "All rights reserved"),
+    ("Verified Commercial Claims first entry ES", "home", "present",
+     "primera entrada comercial es"),
+    ("Verified Commercial Claims first entry EN", "i18n", "present",
+     "first commercial entry point is"),
+    ("Verified Change Intelligence transversal ES", "home", "present",
+     "capacidad transversal"),
+    ("no pilots offered ES", "home", "present", "no se ofrecen pilotos"),
+    ("no pilots offered EN", "i18n", "present", "No pilots or commercial services"),
+    ("LSI first entry heading ES", "lsi", "present",
+     "Primera entrada comercial: Verified Commercial Claims"),
+    ("LSI first entry heading EN", "i18n", "present",
+     "First commercial entry point: Verified Commercial Claims"),
+    ("designed to orchestrate ES", "lsi", "present", "diseñado para orquestar"),
+    ("designed to orchestrate EN", "i18n", "present", "designed to orchestrate"),
+    ("fictional customer labelled ES (LSI)", "lsi", "present", "cliente ficticio"),
+    ("fictional customer labelled ES (demo)", "demo", "present", "cliente ficticio"),
+    ("fictional customer labelled EN", "i18n", "present", "fictional customer"),
+    # Forbidden stale / over-claiming text, checked on every route.
+    ("no internal commit reference", "all", "absent", "85a8c3e"),
+    ("no value-test invitation ES", "all", "absent", "prueba de valor"),
+    ("no value-test invitation EN", "all", "absent", "value test, contact"),
+    ("no present-tense orchestration ES", "all", "absent", "Orquesta modelos"),
+    ("no present-tense orchestration EN", "all", "absent", "orchestrates existing"),
+    ("no stale commercial hierarchy ES", "all", "absent",
+     "primera solución comercial es Verified Change Intelligence"),
+    ("no stale commercial hierarchy EN", "all", "absent",
+     "first commercial solution is Verified Change Intelligence"),
+]
+
+
+def fetch(url: str, timeout: float = 20.0) -> tuple[int, bytes]:
+    req = urllib.request.Request(url, headers={
+        "Cache-Control": "no-cache", "Pragma": "no-cache",
+        "User-Agent": "live-lsi-public-site-check/1.0",
+    })
+    try:
+        with urllib.request.urlopen(req, timeout=timeout) as resp:
+            return resp.status, resp.read()
+    except urllib.error.HTTPError as exc:
+        return exc.code, exc.read()
+    except Exception as exc:  # network error: report as status 0
+        return 0, str(exc).encode()
+
+
+def run_once(base: str, commit: str, local_root: Path | None) -> list[dict]:
+    stamp = commit or str(int(time.time()))
+    results: list[dict] = []
+    bodies: dict[str, bytes] = {}
+    for name, (route, local_rel) in ROUTES.items():
+        sep = "&" if "?" in route else "?"
+        url = f"{base}/{route}{sep}v={stamp}"
+        status, body = fetch(url)
+        bodies[name] = body
+        results.append({"criterion": f"HTTP 200 {name} ({url})",
+                        "pass": status == 200, "detail": f"status={status}"})
+        if local_root is not None:
+            local = local_root / local_rel
+            if local.is_file():
+                expected = hashlib.sha256(local.read_bytes()).hexdigest()
+                served = hashlib.sha256(body).hexdigest()
+                results.append({
+                    "criterion": f"served bytes match repository file {local_rel}",
+                    "pass": served == expected,
+                    "detail": f"served sha256={served[:12]} repo sha256={expected[:12]}",
+                })
+            else:
+                results.append({"criterion": f"repository file exists {local_rel}",
+                                "pass": False, "detail": "missing in checkout"})
+    texts = {k: v.decode("utf-8", "replace") for k, v in bodies.items()}
+    for criterion, route, kind, needle in CHECKS:
+        targets = texts if route == "all" else {route: texts.get(route, "")}
+        for name, text in targets.items():
+            found = needle in text
+            ok = found if kind == "present" else not found
+            results.append({"criterion": f"{criterion} [{name}]", "pass": ok,
+                            "detail": f"{kind}: {needle!r}"})
+    return results
+
+
+def main() -> int:
+    ap = argparse.ArgumentParser(description=__doc__)
+    ap.add_argument("--base-url", default="https://adventura89.github.io")
+    ap.add_argument("--expected-commit", default="")
+    ap.add_argument("--local-root", default=None,
+                    help="checkout of the expected commit for byte comparison")
+    ap.add_argument("--retries", type=int, default=1,
+                    help="attempts while waiting for Pages propagation")
+    ap.add_argument("--retry-delay", type=float, default=30.0)
+    ap.add_argument("--summary-file", default=None,
+                    help="append a Markdown summary (e.g. $GITHUB_STEP_SUMMARY)")
+    ap.add_argument("--json", action="store_true")
+    args = ap.parse_args()
+
+    base = args.base_url.rstrip("/")
+    local_root = Path(args.local_root) if args.local_root else None
+    results: list[dict] = []
+    for attempt in range(1, max(1, args.retries) + 1):
+        results = run_once(base, args.expected_commit, local_root)
+        if all(r["pass"] for r in results) or attempt == args.retries:
+            break
+        print(f"attempt {attempt}: not yet passing; waiting "
+              f"{args.retry_delay:.0f}s for propagation…", flush=True)
+        time.sleep(args.retry_delay)
+
+    passed = sum(r["pass"] for r in results)
+    lines = [f"## Public site verification — {passed}/{len(results)} PASS",
+             f"Base: {base} · Expected commit: {args.expected_commit or '(none)'}", ""]
+    for r in results:
+        lines.append(f"- {'PASS' if r['pass'] else 'FAIL'} — {r['criterion']} ({r['detail']})")
+    report = "\n".join(lines)
+    if args.json:
+        print(json.dumps({"passed": passed, "total": len(results),
+                          "results": results}, ensure_ascii=False, indent=2))
+    else:
+        print(report)
+    if args.summary_file:
+        with open(args.summary_file, "a", encoding="utf-8") as fh:
+            fh.write(report + "\n")
+    return 0 if passed == len(results) else 1
+
+
+if __name__ == "__main__":
+    sys.exit(main())
