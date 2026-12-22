@@ -3,7 +3,7 @@
 "use strict";
 var DICT={
 es:{
-"nav.product":"LSI · Producto","nav.demo":"Demo","nav.contact":"Contacto","lang.label":"Idioma",
+"nav.product":"LSI · Producto","nav.demo":"Demo","nav.contact":"Autoría","lang.label":"Idioma",
 "live.title":"LIVE — Human–Software Synergy Intelligence",
 "live.desc":"LIVE conecta inteligencia humana, conocimiento organizativo y tecnología para comprender y diseñar realidades empresariales. LSI es su primer producto.",
 "live.h1":"Comprender la realidad de tu organización. Diseñar la siguiente.",
@@ -18,14 +18,13 @@ es:{
 "live.problem.p":"Cuando cambia una configuración, una versión o una persona, el conocimiento afectado no se actualiza solo. Ventas promete lo que el producto ya no hace para ese cliente; implantación trabaja sobre documentación obsoleta; el conocimiento crítico vive en una sola persona. La fragmentación no es un problema de búsqueda: es un problema de continuidad y de verdad verificable.",
 "live.product.h":"El producto: LSI",
 "live.product.p1":"<strong>LSI — Live Software Intelligence</strong> es la primera materialización de LIVE: una capa de inteligencia diseñada para conectar y mantener el conocimiento de una organización a través de personas, sistemas, procesos, documentación, decisiones, datos y aplicaciones. No es un chatbot, ni un buscador documental, ni un repositorio de documentos.",
-"live.product.p2":"Su primera entrada comercial es <strong>Verified Commercial Claims</strong>: saber qué puede prometer una empresa a cada cliente según su versión y configuración, con evidencia y procedencia. <strong>Verified Change Intelligence</strong> es la capacidad transversal que mantiene actualizado ese conocimiento cuando cambian productos, configuraciones, versiones y fuentes.",
+"live.product.p2":"Su primera aplicación es <strong>Verified Commercial Claims</strong>: saber qué puede prometer una empresa a cada cliente según su versión y configuración, con evidencia y procedencia. <strong>Verified Change Intelligence</strong> es la capacidad transversal que mantiene actualizado ese conocimiento cuando cambian productos, configuraciones, versiones y fuentes.",
 "live.product.link":"Capacidades y arquitectura conceptual de LSI →",
 "live.note":"<strong>Estado, sin adornos:</strong> LSI es hoy un prototipo funcional integrado y validado técnicamente con datos sintéticos. La validación de valor en una organización real aún no se ha realizado; no afirmamos clientes, ahorros ni resultados empresariales que aún no se han demostrado.",
-"live.contact.h":"Contacto",
+"live.contact.h":"Autoría",
 "live.contact.p":"Página de presentación del proyecto LIVE / LSI, creado por Ana Ventura. En esta fase no se ofrecen pilotos ni servicios comerciales.",
 "live.contact.channel":"Identificación y autoría: ",
 "live.footer":"LIVE · Human–Software Synergy Intelligence — LSI · Live Software Intelligence. Demostración con datos sintéticos; no es un entorno de producción.",
-"footer.linkedin":"Contactar con Ana Ventura en LinkedIn",
 "footer.authorship":"<strong>Creado por Ana Ventura</strong> · © 2026 Ana Ventura · Todos los derechos reservados.",
 "footer.rights":"Los textos, el código de esta web y los materiales originales aquí publicados se ofrecen para consulta. No se autoriza su reproducción, redistribución o explotación comercial sin autorización previa y por escrito de su titular, salvo los usos permitidos por la ley.",
 
@@ -34,7 +33,7 @@ es:{
 "lsi.h1":"¿Qué ha cambiado en mi organización?",
 "lsi.lead":"En la demostración sintética, LSI responde a esa pregunta con evidencia: qué cambió, qué conocimiento afecta, qué promesas quedan en entredicho, qué sigue respaldado y qué necesita revisión humana. Sin inventar relaciones: lo que no consta, se declara.",
 "lsi.cta":"Recorrer la demostración",
-"lsi.sol.h":"Primera entrada comercial: Verified Commercial Claims",
+"lsi.sol.h":"Primera aplicación: Verified Commercial Claims",
 "lsi.sol.p":"Saber qué puede prometer una empresa a cada cliente según su versión y configuración: antes de que una promesa llegue al cliente, contrastarla con el conocimiento gobernado y la configuración registrada, con ambos lados y su procedencia. Verified Change Intelligence es la capacidad transversal que mantiene actualizado ese conocimiento cuando cambian productos, configuraciones, versiones y fuentes: cada cambio se registra con procedencia, se relaciona solo mediante enlaces explícitos y las contradicciones quedan visibles pendientes de adjudicación humana.",
 "lsi.cap.h":"Capacidades demostradas en el prototipo sintético",
 "lsi.c1.h":"Conocimiento gobernado","lsi.c1.p":"Un único núcleo de conocimiento: identidad, alcance, evidencia, procedencia e historial. Hechos, inferencias y desconocidos siempre separados.",
@@ -50,7 +49,7 @@ es:{
 "lsi.demo.p":"El recorrido público usa una organización sintética (Northstar Software, producto Orbit Billing) y reproduce el viaje validado técnicamente: un cambio, su impacto, una promesa comercial contradicha por la configuración de Bluebird Health (cliente ficticio), continuidad ante una salida y simulación sin mutar la realidad.",
 "lsi.demo.cta":"Abrir la demo sintética",
 "lsi.note":"<strong>Alcance honesto:</strong> prototipo funcional validado técnicamente con datos sintéticos; sin conectores corporativos activos ni validación empresarial todavía. La validación de valor medible en una organización real aún no se ha realizado.",
-"lsi.contact.h":"Contacto",
+"lsi.contact.h":"Autoría",
 "lsi.contact.p":"Página de presentación del proyecto LIVE / LSI. Autoría e identificación de Ana Ventura: ",
 "lsi.footer":"LSI · Live Software Intelligence — producto de LIVE. Demostración con datos sintéticos.",
 
@@ -124,7 +123,7 @@ es:{
 "demo.step9":"<h2>9 · Abstención: lo que no consta</h2><p>Ante una capacidad sin evidencia gobernada: <span class='verdict warn'>NO DETERMINABLE</span>.</p><p>LSI se abstiene: no confirma ni descarta lo que no puede evidenciar. La abstención correcta es un resultado, no un fallo.</p><p><strong>Recorrido completo:</strong> enfermedad → cambio → comprensión → consecuencias → decisión → verificación → continuidad → simulación → abstención. Eso es la cura demostrada en sintético; en una organización real, aún por demostrar.</p><div class='proof'><p><strong>Qué demuestra:</strong> confianza con límites explícitos: evidencia, inferencia y desconocido separados.</p><p><strong>Qué no demuestra:</strong> validación empresarial, clientes, ahorros ni ventaja frente a IA convencional.</p></div>"
 },
 en:{
-"nav.product":"LSI · Product","nav.demo":"Demo","nav.contact":"Contact","lang.label":"Language",
+"nav.product":"LSI · Product","nav.demo":"Demo","nav.contact":"Authorship","lang.label":"Language",
 "live.title":"LIVE — Human–Software Synergy Intelligence",
 "live.desc":"LIVE connects human intelligence, organisational knowledge and technology to understand and design business realities. LSI is its first product.",
 "live.h1":"Understand your organisation's reality. Design the next one.",
@@ -139,14 +138,13 @@ en:{
 "live.problem.p":"When a configuration, a version or a person changes, the affected knowledge does not update itself. Sales promises what the product no longer does for that customer; implementation works from obsolete documentation; critical knowledge lives in a single person. Fragmentation is not a search problem: it is a problem of continuity and verifiable truth.",
 "live.product.h":"The product: LSI",
 "live.product.p1":"<strong>LSI — Live Software Intelligence</strong> is the first materialisation of LIVE: an intelligence layer designed to connect and maintain an organisation's knowledge across people, systems, processes, documentation, decisions, data and applications. It is not a chatbot, a document search engine or a document repository.",
-"live.product.p2":"Its first commercial entry point is <strong>Verified Commercial Claims</strong>: knowing what a company can promise each customer given their version and configuration, with evidence and provenance. <strong>Verified Change Intelligence</strong> is the transversal capability that keeps that knowledge up to date when products, configurations, versions and sources change.",
+"live.product.p2":"Its first application is <strong>Verified Commercial Claims</strong>: knowing what a company can promise each customer given their version and configuration, with evidence and provenance. <strong>Verified Change Intelligence</strong> is the transversal capability that keeps that knowledge up to date when products, configurations, versions and sources change.",
 "live.product.link":"LSI capabilities and conceptual architecture →",
 "live.note":"<strong>Status, without embellishment:</strong> LSI is today an integrated functional prototype, technically validated with synthetic data. Validation of its value in a real organisation has not yet been carried out; we do not claim customers, savings or business results that have not yet been demonstrated.",
-"live.contact.h":"Contact",
+"live.contact.h":"Authorship",
 "live.contact.p":"Presentation page for the LIVE / LSI project, created by Ana Ventura. No pilots or commercial services are offered at this stage.",
 "live.contact.channel":"Identification and authorship: ",
 "live.footer":"LIVE · Human–Software Synergy Intelligence — LSI · Live Software Intelligence. Demonstration with synthetic data; this is not a production environment.",
-"footer.linkedin":"Contact Ana Ventura on LinkedIn",
 "footer.authorship":"<strong>Created by Ana Ventura</strong> · © 2026 Ana Ventura · All rights reserved.",
 "footer.rights":"The texts, the code of this website and the original materials published here are offered for consultation. Their reproduction, redistribution or commercial exploitation is not authorised without the rights holder's prior written authorisation, except for uses permitted by law.",
 
@@ -155,7 +153,7 @@ en:{
 "lsi.h1":"What has changed in my organisation?",
 "lsi.lead":"In the synthetic demonstration, LSI answers that question with evidence: what changed, what knowledge it affects, which claims are called into question, what remains supported and what needs human review. Without inventing relationships: what is not on record is declared.",
 "lsi.cta":"Walk through the demonstration",
-"lsi.sol.h":"First commercial entry point: Verified Commercial Claims",
+"lsi.sol.h":"First application: Verified Commercial Claims",
 "lsi.sol.p":"Knowing what a company can promise each customer given their version and configuration: before a promise reaches the customer, checking it against governed knowledge and the recorded configuration, with both sides and their provenance. Verified Change Intelligence is the transversal capability that keeps that knowledge up to date when products, configurations, versions and sources change: each change is recorded with provenance, linked only through explicit relationships, and contradictions remain visible pending human adjudication.",
 "lsi.cap.h":"Capabilities demonstrated in the synthetic prototype",
 "lsi.c1.h":"Governed knowledge","lsi.c1.p":"A single knowledge core: identity, scope, evidence, provenance and history. Facts, inferences and unknowns always kept separate.",
@@ -171,7 +169,7 @@ en:{
 "lsi.demo.p":"The public walkthrough uses a synthetic organisation (Northstar Software, Orbit Billing product) and reproduces the technically validated journey: a change, its impact, a commercial claim contradicted by the configuration of Bluebird Health (fictional customer), continuity through a departure, and simulation without mutating reality.",
 "lsi.demo.cta":"Open the synthetic demo",
 "lsi.note":"<strong>Honest scope:</strong> a functional prototype technically validated with synthetic data; no active corporate connectors and no enterprise validation yet. Validation of measurable value in a real organisation has not yet been carried out.",
-"lsi.contact.h":"Contact",
+"lsi.contact.h":"Authorship",
 "lsi.contact.p":"Presentation page for the LIVE / LSI project. Authorship and identification of Ana Ventura: ",
 "lsi.footer":"LSI · Live Software Intelligence — a LIVE product. Demonstration with synthetic data.",
 
