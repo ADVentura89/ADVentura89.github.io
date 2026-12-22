@@ -28,6 +28,7 @@ ROUTES = {
     "demo": ("demo/", "demo/index.html"),
     "i18n": ("assets/i18n.js", "assets/i18n.js"),
     "cycle": ("assets/demo-cycle.js", "assets/demo-cycle.js"),
+    "readme": ("README.md", "README.md"),
 }
 
 # (criterion, route-or-'all', kind, needle)  kind: present | absent
@@ -91,7 +92,15 @@ CHECKS = [
     ("escalation resolution recorded", "cycle", "present", "escalationResolution"),
     ("escalation resolution ES", "i18n", "present", "Resolución del escalado registrada"),
     ("escalation resolution EN", "i18n", "present", "Escalation resolution recorded"),
-    # Forbidden stale / over-claiming text, checked on every route.
+    ("README current demo described", "readme", "present", "ciclo ejecutable"),
+    ("README fictional labelled", "readme", "present", "Bluebird"),
+    ("README no pilots", "readme", "present", "no se ofrecen pilotos"),
+    ("README append-only scoped to app logic", "readme", "present",
+     "append-only **en la lógica de la"),
+    ("README localStorage editable disclosed", "readme", "present",
+     "puede editar o borrar"),
+    ("README no CI disclosed", "readme", "present", "No hay CI automático web"),
+    # Forbidden stale / over-claiming text, checked on every route incl. README.
     ("no internal commit reference", "all", "absent", "85a8c3e"),
     ("no value-test invitation ES", "all", "absent", "prueba de valor"),
     ("no value-test invitation EN", "all", "absent", "value test, contact"),
