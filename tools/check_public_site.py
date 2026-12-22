@@ -81,6 +81,13 @@ CHECKS = [
     ("risk note ES", "i18n", "present", "Riesgo asumido"),
     ("risk note EN", "i18n", "present", "Risk assumed"),
     ("no auto-supported guard", "cycle", "present", "needs-reverification"),
+    ("change button init order fixed", "cycle", "present",
+     "var changed = state.configVersion === 12;\n    var canChange"),
+    ("justification editable on change", "cycle", "absent",
+     '(decided ? " disabled" : "")'),
+    ("escalation resolution recorded", "cycle", "present", "escalationResolution"),
+    ("escalation resolution ES", "i18n", "present", "Resolución del escalado registrada"),
+    ("escalation resolution EN", "i18n", "present", "Escalation resolution recorded"),
     # Forbidden stale / over-claiming text, checked on every route.
     ("no internal commit reference", "all", "absent", "85a8c3e"),
     ("no value-test invitation ES", "all", "absent", "prueba de valor"),

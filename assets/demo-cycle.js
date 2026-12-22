@@ -31,7 +31,8 @@
     /* Append-only: changing the decision adds history, never rewrites it. */
     state.history.push({ type: "decision", ts: now, option: input.option,
       previousOption: previous, responsible: input.responsible,
-      justification: input.justification, evidence: EVIDENCE.slice() });
+      justification: input.justification, evidence: EVIDENCE.slice(),
+      escalationResolution: previous === "escalate" });
     if (input.option === "promise-anyway") {
       /* Promising against evidence is recorded as an incident; it does not
          whiten the claim: verdict stays contradicted, PCC unchanged. */
@@ -114,16 +115,18 @@
       if (h.type === "incident") extra = " — " + esc(h.responsible || "");
       if (h.type === "decision" && h.previousOption) extra += " (" + esc(t("exec.supersedes")) + " " + esc(t("exec.option." + h.previousOption)) + ")";
       if (h.type === "reverification") extra = " → " + esc(t("exec.verdict." + h.verdict));
-      return "<li><strong>" + esc(t("exec.event." + h.type)) + "</strong> · " +
+      var label = h.type === "decision" && h.escalationResolution ?
+        t("exec.event.escalation-resolution") : t("exec.event." + h.type);
+      return "<li><strong>" + esc(label) + "</strong> · " +
         esc(when) + extra + "<br><small>" + esc((h.evidence || []).join(" · ")) +
         "</small></li>";
     }).join("") + "</ol>";
   }
   function render() {
     var decided = !!state.decision;
+    var changed = state.configVersion === 12;
     var canChange = decided && state.decision.option === "no-promise" && !changed;
     var canReverify = state.freshness === "needs-reverification" && decided && state.decision.option === "no-promise";
-    var changed = state.configVersion === 12;
     var done = state.freshness === "current" && state.verdict === "supported";
     var opts = ["no-promise", "promise-anyway", "escalate"].map(function (o) {
       return "<label class='exec-opt'><input type='radio' name='exec-option' value='" + o + "'" +
@@ -145,7 +148,7 @@
       " <input type='text' id='exec-responsible' value='" + esc(draft.responsible) + "'" +
       (done ? " disabled" : "") + "></label>" +
       "<label>" + esc(t("exec.justification")) +
-      " <textarea id='exec-justification' rows='2'" + (decided ? " disabled" : "") +
+      " <textarea id='exec-justification' rows='2'" + (done ? " disabled" : "") +
       ">" + esc(draft.justification) + "</textarea></label>" +
       (errorKey ? "<p class='warn' role='alert'>" + esc(t(errorKey)) + "</p>" : "") +
       "<button type='button' class='btn' id='exec-adjudicate'" +
