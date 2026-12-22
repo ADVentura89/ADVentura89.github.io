@@ -44,3 +44,10 @@ small{color:var(--mut)}ul{padding-left:1.2rem}
 .journey-controls{display:flex;gap:.6rem;justify-content:space-between;margin-top:1rem;flex-wrap:wrap}
 .journey-controls button:disabled{opacity:.45;cursor:not-allowed}
 @media(max-width:650px){.journey-nav{grid-template-columns:repeat(3,1fr)}}
+
+.exec-panel{background:var(--panel);border:1px solid var(--acc);border-radius:14px;padding:1.2rem;margin-top:2rem}
+.exec-panel h2{margin-top:.2rem}.exec-form{border:1px solid var(--line);border-radius:10px;display:grid;gap:.7rem;padding:1rem}
+.exec-form label{display:grid;gap:.3rem;color:var(--mut)}.exec-opt{display:block!important;color:var(--ink)!important}
+.exec-form input[type=text],.exec-form textarea{background:var(--bg);color:var(--ink);border:1px solid var(--line);border-radius:8px;padding:.6rem;font:inherit}
+.exec-actions{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:1rem}.exec-actions button:disabled,.exec-form button:disabled{opacity:.45;cursor:not-allowed}
+.exec-history{padding-left:1.4rem}.exec-history li{margin:.5rem 0}

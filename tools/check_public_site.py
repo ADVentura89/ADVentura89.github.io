@@ -27,6 +27,7 @@ ROUTES = {
     "lsi": ("lsi/", "lsi/index.html"),
     "demo": ("demo/", "demo/index.html"),
     "i18n": ("assets/i18n.js", "assets/i18n.js"),
+    "cycle": ("assets/demo-cycle.js", "assets/demo-cycle.js"),
 }
 
 # (criterion, route-or-'all', kind, needle)  kind: present | absent
@@ -68,6 +69,14 @@ CHECKS = [
     ("demonstrates/not ES", "i18n", "present", "Qué no demuestra:"),
     ("demonstrates/not EN", "i18n", "present", "What it does not demonstrate:"),
     ("no enterprise validation claim ES", "i18n", "present", "validación empresarial aún no se ha realizado"),
+    ("executable cycle panel", "demo", "present", 'id="exec-cycle"'),
+    ("executable cycle script", "demo", "present", "demo-cycle.js"),
+    ("executable cycle ES", "i18n", "present", "Ciclo ejecutable: decisión y reverificación"),
+    ("executable cycle EN", "i18n", "present", "Executable cycle: decision and re-verification"),
+    ("needs re-verification ES", "i18n", "present", "Necesita reverificación"),
+    ("needs re-verification EN", "i18n", "present", "Needs re-verification"),
+    ("localStorage persistence", "cycle", "present", "lsi-demo-cycle-v1"),
+    ("no auto-supported guard", "cycle", "present", "needs-reverification"),
     # Forbidden stale / over-claiming text, checked on every route.
     ("no internal commit reference", "all", "absent", "85a8c3e"),
     ("no value-test invitation ES", "all", "absent", "prueba de valor"),
