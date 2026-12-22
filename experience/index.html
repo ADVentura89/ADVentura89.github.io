@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>LIVE Experience — Entra en una organización</title>
+<meta name="author" content="Ana Ventura">
+<meta name="description" content="Explora Northstar Software, provoca cambios y descubre qué significa disponer de inteligencia organizacional conectada. Simulación con datos ficticios.">
+<link rel="stylesheet" href="../assets/style.css?v=20261222e">
+<style>
+.experience-hero{padding:2rem 0 1.3rem}.eyebrow{color:var(--acc);font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;font-weight:800}
+.experience-shell{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(280px,.85fr);gap:1rem;margin:1.2rem 0}
+.panel{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:1rem}
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:.6rem}.stat{background:#0b1020;border:1px solid var(--line);border-radius:12px;padding:.7rem}.stat strong{display:block;font-size:1.5rem;color:var(--acc)}
+.org-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.65rem;margin-top:1rem}.org-node{background:#0b1020;border:1px solid var(--line);border-radius:12px;padding:.8rem;min-height:84px}.org-node b{display:block;margin-bottom:.25rem}
+.status{font-size:.9rem}.good{color:var(--ok)}.caution{color:var(--warn)}.critical{color:var(--bad)}
+.controls{display:grid;gap:.55rem}.controls button{width:100%;text-align:left;margin:0;min-height:48px}.controls button:disabled{opacity:.45;cursor:not-allowed}
+.event-log{height:310px;overflow:auto;display:flex;flex-direction:column-reverse;gap:.6rem}.event{border-left:3px solid var(--acc2);padding:.5rem .7rem;background:#0b1020;border-radius:0 8px 8px 0;font-size:.92rem}.event small{display:block;margin-bottom:.2rem}
+.progress-track{height:10px;background:#26304d;border-radius:20px;overflow:hidden}.progress-track span{display:block;height:100%;width:8%;background:var(--acc);transition:width .35s}
+.levels{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.level{border:1px solid var(--line);border-radius:12px;padding:.8rem}.level strong{display:block;color:var(--acc)}
+@media(max-width:760px){.experience-shell{grid-template-columns:1fr}.event-log{height:240px}.levels{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+</style></head>
+<body>
+<header><nav><a class="brand" href="../">LIVE</a><a href="../lsi/" data-es="LSI · Producto" data-en="LSI · Product">LSI · Producto</a><a href="../demo/" data-es="Demo guiada" data-en="Guided demo">Demo guiada</a><a href="./" aria-current="page">LIVE Experience</a><a href="../#contacto" data-es="Contacto" data-en="Contact">Contacto</a><span class="lang-switch" role="group" aria-label="Language"><span class="lang-label">Idioma</span><button type="button" id="es" class="active">ES</button><button type="button" id="en">EN</button></span></nav></header>
+<main>
+<section class="experience-hero"><p class="eyebrow" data-es="Experiencia interactiva · Simulación privada convertida en demo pública" data-en="Interactive experience · Simulation presented as a public demo">Experiencia interactiva · Simulación privada convertida en demo pública</p>
+<h1 data-es="Entra en una organización. Descubre qué cambia cuando puede conocerse a sí misma." data-en="Step inside an organization. Discover what changes when it can understand itself.">Entra en una organización. Descubre qué cambia cuando puede conocerse a sí misma.</h1>
+<p class="lead" data-es="No te lo contamos desde fuera. Entras en Northstar Software, mueves sus mandos y observas las consecuencias. Explora libremente; cada acción modifica esta representación sintética." data-en="We don't explain it from the outside. Enter Northstar Software, operate its controls and observe the consequences. Explore freely; each action changes this synthetic representation.">No te lo contamos desde fuera. Entras en Northstar Software, mueves sus mandos y observas las consecuencias. Explora libremente; cada acción modifica esta representación sintética.</p>
+<div class="note"><strong data-es="Importante:" data-en="Important:">Importante:</strong> <span data-es="Northstar y todos sus datos son ficticios. Esta experiencia es una simulación determinista en tu navegador; no es el producto LSI conectado a una organización real ni evidencia empresarial." data-en="Northstar and all its data are fictional. This is a deterministic browser simulation; it is not LSI connected to a real organization or business evidence.">Northstar y todos sus datos son ficticios. Esta experiencia es una simulación determinista en tu navegador; no es el producto LSI conectado a una organización real ni evidencia empresarial.</span></div></section>
+<div class="experience-shell">
+<section class="panel"><p class="eyebrow" data-es="La organización" data-en="The organization">La organización</p><h2 style="margin-top:.2rem">Northstar Software</h2>
+<div class="stats"><div class="stat"><strong id="moves">0</strong><span data-es="Movimientos" data-en="Moves">Movimientos</span></div><div class="stat"><strong id="pcc">0</strong><span data-es="Contradicciones prevenidas*" data-en="Contradictions prevented*">Contradicciones prevenidas*</span></div><div class="stat"><strong id="knowledge">0</strong><span data-es="Unidades ilustrativas" data-en="Illustrative units">Unidades ilustrativas</span></div></div>
+<div class="org-grid" id="org"></div>
+<p class="eyebrow" style="margin-top:1.2rem" data-es="Inteligencia adquirida · ilustrativa, no métrica" data-en="Intelligence acquired · illustrative, not a metric">Inteligencia adquirida · ilustrativa, no métrica</p><div class="progress-track"><span id="meter"></span></div>
+<p class="status" id="summary" aria-live="polite">La organización está en su estado inicial. Elige un movimiento.</p>
+<p class="status" data-es="*PCC simulado: contradicción detectada en este escenario antes de que llegue al cliente ficticio." data-en="*Simulated PCC: contradiction detected in this scenario before reaching the fictional customer.">*PCC simulado: contradicción detectada en este escenario antes de que llegue al cliente ficticio.</p></section>
+<section class="panel"><p class="eyebrow" data-es="Tus mandos" data-en="Your controls">Tus mandos</p><h2 style="margin-top:.2rem" data-es="Provoca un cambio" data-en="Trigger a change">Provoca un cambio</h2>
+<div class="controls">
+<button class="btn" data-act="promise" data-es="1 · Ventas registra la promesa de exportación en v2" data-en="1 · Sales records the v2 export promise">1 · Ventas registra la promesa de exportación en v2</button>
+<button class="choice" data-act="config" data-es="2 · Ingeniería desactiva la exportación de Bluebird" data-en="2 · Engineering disables Bluebird export">2 · Ingeniería desactiva la exportación de Bluebird</button>
+<button class="choice" data-act="ask" data-es="3 · Una comercial nueva pregunta qué puede ofrecer" data-en="3 · A new salesperson asks what can be offered">3 · Una comercial nueva pregunta qué puede ofrecer</button>
+<button class="choice" data-act="expert" data-es="4 · La experta se va de vacaciones" data-en="4 · The expert goes on leave">4 · La experta se va de vacaciones</button>
+<button class="choice" data-act="version" data-es="5 · Producto publica la v3" data-en="5 · Product releases v3">5 · Producto publica la v3</button>
+<button class="choice" data-act="adjudicate" data-es="6 · Adjudicar la contradicción" data-en="6 · Adjudicate the contradiction">6 · Adjudicar la contradicción</button>
+<button class="choice" id="reset" data-es="Reiniciar experiencia" data-en="Reset experience">Reiniciar experiencia</button>
+</div></section></div>
+<section class="panel"><p class="eyebrow" data-es="Lo que va ocurriendo" data-en="What is happening">Lo que va ocurriendo</p><h2 style="margin-top:.2rem" data-es="Historial de la organización" data-en="Organization timeline">Historial de la organización</h2><div class="event-log" id="log" aria-live="polite"></div></section>
+<h2 data-es="Tres niveles, claramente diferenciados" data-en="Three clearly differentiated levels">Tres niveles, claramente diferenciados</h2>
+<div class="levels"><div class="level"><strong data-es="Exploración" data-en="Exploration">Exploración</strong><span data-es="Comprendes la visión y el problema que LIVE quiere resolver." data-en="Understand the vision and the problem LIVE aims to solve.">Comprendes la visión y el problema que LIVE quiere resolver.</span></div><div class="level"><strong data-es="Simulación" data-en="Simulation">Simulación</strong><span data-es="Esta experiencia interactiva, con datos ficticios y consecuencias representadas." data-en="This interactive experience, with fictional data and represented consequences.">Esta experiencia interactiva, con datos ficticios y consecuencias representadas.</span></div><div class="level"><strong data-es="Producto real" data-en="Real product">Producto real</strong><span data-es="El prototipo LSI tiene mecanismos validados técnicamente con datos sintéticos. La validación empresarial sigue pendiente." data-en="The LSI prototype has mechanisms technically validated with synthetic data. Business validation remains pending.">El prototipo LSI tiene mecanismos validados técnicamente con datos sintéticos. La validación empresarial sigue pendiente.</span></div></div>
+<p class="lead" style="margin-top:2rem" data-es="Adquirir → Generar → Evolucionar → Diseñar. La ambición de LIVE no termina en esta simulación ni en la primera aplicación comercial de LSI." data-en="Acquire → Generate → Evolve → Design. LIVE's ambition does not end with this simulation or LSI's first commercial application.">Adquirir → Generar → Evolucionar → Diseñar. La ambición de LIVE no termina en esta simulación ni en la primera aplicación comercial de LSI.</p>
+</main>
+<footer><p>LIVE · Human–Software Synergy Intelligence — LSI · Live Software Intelligence.</p><p><a href="https://www.linkedin.com/in/anadeliaventura/">LinkedIn</a> · <a href="https://github.com/ADVentura89">GitHub</a></p><p class="authorship"><strong>Creado por Ana Ventura</strong> · © 2026 Ana Ventura · Todos los derechos reservados.</p><p class="rights">Experiencia demostrativa con datos sintéticos; no es un entorno de producción ni acredita resultados empresariales.</p></footer>
+<script>
+(function(){
+"use strict";
+var lang="es",s,log=document.getElementById("log");
+function t(es,en){return lang==="es"?es:en}
+function add(es,en){var d=document.createElement("div"),small=document.createElement("small");d.className="event";small.textContent=t("Movimiento "+s.moves,"Move "+s.moves);d.appendChild(small);d.appendChild(document.createTextNode(t(es,en)));log.prepend(d)}
+function check(){if(s.promise&&!s.exportOn&&!s.contradiction){s.contradiction=true;s.pcc=1;s.knowledge++;add("LIVE relaciona promesa, cliente, versión y configuración: la promesa contradice la configuración de Bluebird. Se marca para revisión humana antes de llegar al cliente ficticio.","LIVE connects the promise, customer, version and configuration: the promise conflicts with Bluebird's configuration. It is flagged for human review before reaching the fictional customer.")}}
+function reset(){s={moves:0,pcc:0,knowledge:0,exportOn:true,promise:false,contradiction:false,adjudicated:false,expert:true,v3:false,asked:false};log.innerHTML="";add("Entras en Northstar Software. Sus equipos conocen fragmentos distintos de la realidad. Elige un movimiento para empezar.","You enter Northstar Software. Its teams know different fragments of reality. Choose a move to begin.");render()}
+function render(){
+var items=[
+["Bluebird Health",t("Cliente ficticio · configuración v2","Fictional customer · v2 configuration"),"good"],
+["Exportación",s.exportOn?t("Activada","Enabled"):t("Desactivada","Disabled"),s.exportOn?"good":"critical"],
+[t("Promesa comercial","Commercial promise"),s.promise?t("Exportación en v2 registrada","v2 export promise recorded"):t("Sin promesa registrada","No promise recorded"),s.contradiction?"critical":"caution"],
+[t("Contradicción","Contradiction"),!s.contradiction?t("No detectada","Not detected"):s.adjudicated?t("Adjudicada por una persona","Adjudicated by a person"):t("Detectada · pendiente de decisión","Detected · awaiting decision"),s.contradiction&&!s.adjudicated?"critical":"good"],
+[t("Experta clave","Key expert"),s.expert?t("Disponible","Available"):t("De vacaciones · conocimiento representado en el escenario","On leave · knowledge represented in this scenario"),s.expert?"good":"caution"],
+[t("Producto","Product"),s.v3?t("v3 publicada · revisar vigencia","v3 released · review validity"):t("v2 vigente en el escenario","v2 current in this scenario"),s.v3?"caution":"good"]
+];
+document.getElementById("org").innerHTML=items.map(function(x){return '<div class="org-node"><b>'+x[0]+'</b><span class="status '+x[2]+'">'+x[1]+'</span></div>'}).join("");
+document.getElementById("moves").textContent=s.moves;document.getElementById("pcc").textContent=s.pcc;document.getElementById("knowledge").textContent=s.knowledge;
+document.getElementById("meter").style.width=Math.min(100,8+s.knowledge*18+s.pcc*12)+"%";
+document.getElementById("summary").textContent=s.contradiction?(s.adjudicated?t("La contradicción tiene una adjudicación humana registrada en esta simulación.","The contradiction has a human adjudication recorded in this simulation."):t("Hay una contradicción pendiente de adjudicación humana.","A contradiction is awaiting human adjudication.")):t("Estado representado de Northstar. Prueba distintos movimientos y observa sus efectos.","Represented state of Northstar. Try different moves and observe their effects.");
+document.querySelector('[data-act="adjudicate"]').disabled=!s.contradiction||s.adjudicated;
+document.querySelector('[data-act="promise"]').disabled=s.promise;
+document.querySelector('[data-act="config"]').disabled=!s.exportOn;
+document.querySelector('[data-act="version"]').disabled=s.v3;
+document.querySelector('[data-act="expert"]').disabled=!s.expert;
+document.querySelector('[data-act="ask"]').disabled=s.asked;
+}
+var actions={
+promise:function(){s.promise=true;add("Ventas registra «Bluebird puede exportar en v2». En el escenario, la promesa queda vinculada a un cliente y una capacidad concretos.","Sales records “Bluebird can export in v2”. In this scenario, the promise is linked to a specific customer and capability.");check()},
+config:function(){s.exportOn=false;add("Ingeniería desactiva la exportación. La simulación comprueba si alguna promesa registrada queda en contradicción.","Engineering disables export. The simulation checks whether any recorded promise is now contradicted.");check()},
+ask:function(){s.asked=true;s.knowledge++;add(s.contradiction?t("La comercial consulta el estado: no debe prometerse la exportación en la configuración representada; hay una contradicción pendiente de adjudicación.","The salesperson checks the status: export should not be promised under the represented configuration; a contradiction awaits adjudication."):t("La comercial consulta lo que consta y lo que no consta. La respuesta se limita a la información representada en este escenario.","The salesperson checks what is and is not recorded. The answer is limited to the information represented in this scenario."))},
+expert:function(){s.expert=false;s.knowledge++;add("La experta se ausenta. El escenario representa el conocimiento documentado como disponible con su contexto y autoría; no asigna automáticamente un sustituto.","The expert is away. The scenario represents documented knowledge as available with its context and authorship; it does not automatically assign a replacement.")},
+version:function(){s.v3=true;s.knowledge++;add("Producto publica v3. La versión anterior permanece en el historial del escenario; las afirmaciones afectadas requieren revisión, no se actualizan automáticamente.","Product releases v3. The previous version remains in the scenario history; affected claims require review and are not updated automatically.")},
+adjudicate:function(){if(s.contradiction){s.adjudicated=true;s.knowledge++;add("Una persona adjudica la contradicción y registra que la promesa debe corregirse. La decisión humana queda representada en el historial.","A person adjudicates the contradiction and records that the promise must be corrected. The human decision is represented in the timeline.")}}
+};
+document.querySelectorAll("[data-act]").forEach(function(b){b.addEventListener("click",function(){var a=b.getAttribute("data-act");if(!actions[a])return;s.moves++;actions[a]();render()})});
+document.getElementById("reset").addEventListener("click",reset);
+function setLang(next){lang=next;document.documentElement.lang=lang;document.querySelectorAll("[data-es]").forEach(function(el){el.textContent=el.getAttribute("data-"+lang)});document.getElementById("es").classList.toggle("active",lang==="es");document.getElementById("en").classList.toggle("active",lang==="en");render()}
+document.getElementById("es").addEventListener("click",function(){setLang("es")});document.getElementById("en").addEventListener("click",function(){setLang("en")});
+reset();
+})();
+</script></body></html>
