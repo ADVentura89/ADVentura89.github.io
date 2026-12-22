@@ -25,7 +25,7 @@ es:{
 "live.contact.p":"Página de presentación del proyecto LIVE / LSI, creado por Ana Ventura. En esta fase no se ofrecen pilotos ni servicios comerciales.",
 "live.contact.channel":"Identificación y autoría: ",
 "live.footer":"LIVE · Human–Software Synergy Intelligence — LSI · Live Software Intelligence. Demostración con datos sintéticos; no es un entorno de producción.",
-"footer.authorship":"<strong>Creado por Ana Ventura</strong> · © 2026 Ana Ventura · Todos los derechos reservados.",
+"footer.authorship":"<strong>Creado por Ana Ventura</strong> · © 2026 Ana Ventura · Todos los derechos reservados. · <a href=\"https://www.linkedin.com/in/anadeliaventura/\">LinkedIn</a>",
 "footer.rights":"Los textos, el código de esta web y los materiales originales aquí publicados se ofrecen para consulta. No se autoriza su reproducción, redistribución o explotación comercial sin autorización previa y por escrito de su titular, salvo los usos permitidos por la ley.",
 
 "lsi.title":"LSI — Live Software Intelligence",
@@ -145,7 +145,7 @@ en:{
 "live.contact.p":"Presentation page for the LIVE / LSI project, created by Ana Ventura. No pilots or commercial services are offered at this stage.",
 "live.contact.channel":"Identification and authorship: ",
 "live.footer":"LIVE · Human–Software Synergy Intelligence — LSI · Live Software Intelligence. Demonstration with synthetic data; this is not a production environment.",
-"footer.authorship":"<strong>Created by Ana Ventura</strong> · © 2026 Ana Ventura · All rights reserved.",
+"footer.authorship":"<strong>Created by Ana Ventura</strong> · © 2026 Ana Ventura · All rights reserved. · <a href=\"https://www.linkedin.com/in/anadeliaventura/\">LinkedIn</a>",
 "footer.rights":"The texts, the code of this website and the original materials published here are offered for consultation. Their reproduction, redistribution or commercial exploitation is not authorised without the rights holder's prior written authorisation, except for uses permitted by law.",
 
 "lsi.title":"LSI — Live Software Intelligence",
