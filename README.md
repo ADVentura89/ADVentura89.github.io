@@ -46,3 +46,11 @@ los textos clave ES/EN, la ausencia de textos obsoletos (incluido este
 README) y, con copia local, la igualdad de bytes servidos y del
 repositorio. No hay CI automático web publicado; sus resultados son
 evidencia de quien lo ejecuta, no verificación independiente.
+
+Transparencia y privacidad: las cuatro rutas declaran en ES/EN que
+LIVE / LSI es un proyecto personal e independiente de Ana Ventura, fuera de
+su actividad laboral y con medios propios, sin servicios comerciales en esta
+fase ni representación de ninguna organización o empleador. También informan
+de la medición agregada de visitas con Cloudflare Web Analytics (sin cookies
+según Cloudflare; la IP llega a Cloudflare, EE. UU.), su finalidad, base
+jurídica, conservación y derechos ante la AEPD.
