@@ -172,6 +172,17 @@ CHECKS = [
      "primera solución comercial es Verified Change Intelligence"),
     ("no stale commercial hierarchy EN", "all", "absent",
      "first commercial solution is Verified Change Intelligence"),
+    ("Cloudflare beacon home", "home", "present", "static.cloudflareinsights.com/beacon.min.js"),
+    ("Cloudflare beacon lsi", "lsi", "present", "static.cloudflareinsights.com/beacon.min.js"),
+    ("Cloudflare beacon demo", "demo", "present", "static.cloudflareinsights.com/beacon.min.js"),
+    ("Cloudflare beacon experience", "experience", "present", "static.cloudflareinsights.com/beacon.min.js"),
+    ("Cloudflare token home", "home", "present", "dfa38004ec384f8cbf4a931156e8f282"),
+    ("Cloudflare token lsi", "lsi", "present", "dfa38004ec384f8cbf4a931156e8f282"),
+    ("Cloudflare token demo", "demo", "present", "dfa38004ec384f8cbf4a931156e8f282"),
+    ("Cloudflare token experience", "experience", "present", "dfa38004ec384f8cbf4a931156e8f282"),
+    ("no Cloudflare placeholder", "all", "absent", "REPLACE_WITH_CLOUDFLARE_TOKEN"),
+    ("no Google Analytics home", "home", "absent", "googletagmanager.com"),
+
 ]
 
 
