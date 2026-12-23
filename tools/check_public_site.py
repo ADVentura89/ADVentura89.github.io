@@ -163,7 +163,7 @@ CHECKS = [
     ("IP footer not redundant long notice", "all", "absent", "elementos originales sin autorización previa y expresa de Ana Ventura, salvo los usos permitidos"),
     # Forbidden stale / over-claiming text, checked on every route incl. README.
     ("no internal commit reference", "all", "absent", "85a8c3e"),
-    ("no GitHub profile shown", "all", "absent", "github.com/ADVentura89"),
+    ("no GitHub profile shown", "all", "absent", "github.com/Ana-Ventura"),
     ("no value-test invitation ES", "all", "absent", "prueba de valor"),
     ("no value-test invitation EN", "all", "absent", "value test, contact"),
     ("no present-tense orchestration ES", "all", "absent", "Orquesta modelos"),
@@ -237,7 +237,7 @@ def run_once(base: str, commit: str, local_root: Path | None) -> list[dict]:
 
 def main() -> int:
     ap = argparse.ArgumentParser(description=__doc__)
-    ap.add_argument("--base-url", default="https://adventura89.github.io")
+    ap.add_argument("--base-url", default="https://ana-ventura.github.io")
     ap.add_argument("--expected-commit", default="")
     ap.add_argument("--local-root", default=None,
                     help="checkout of the expected commit for byte comparison")
