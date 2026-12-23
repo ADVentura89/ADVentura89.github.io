@@ -134,6 +134,18 @@ CHECKS = [
     ("no wrong LinkedIn variant fernandez", "all", "absent", "ana-ventura-fernandez"),
     ("CTA experience home i18n", "home", "present", 'data-i18n="live.cta3"'),
     ("CTA experience home EN", "i18n", "present", "LIVE Experience · Explore"),
+    ("home 10s idea ES", "home", "present", "El conocimiento de una organización no debería perderse"),
+    ("home 10s idea EN", "i18n", "present", "knowledge should not be lost between its people, tools and systems"),
+    ("home problem heading ES", "home", "present", "1 · El problema: conocimiento fragmentado"),
+    ("home problem heading EN", "i18n", "present", "1 · The problem: fragmented knowledge"),
+    ("home proposal heading ES", "home", "present", "2 · La propuesta: conectar la realidad"),
+    ("home proposal heading EN", "i18n", "present", "2 · The proposal: connecting reality"),
+    ("home result heading ES", "home", "present", "3 · El resultado: inteligencia contextual y verificable"),
+    ("home result heading EN", "i18n", "present", "3 · The result: contextual, verifiable intelligence"),
+    ("home thread phrase ES", "home", "present", "No se trata de almacenar más información"),
+    ("home thread phrase EN", "i18n", "present", "It is not about storing more information"),
+    ("home LIVE vision card ES", "home", "present", "LIVE · La visión"),
+    ("home LSI materialises card EN", "i18n", "present", "LSI · The intelligence that materialises it"),
     ("CTA experience lsi i18n", "lsi", "present", 'data-i18n="lsi.experience.cta"'),
     ("CTA experience lsi EN", "i18n", "present", "Try LIVE Experience"),
     ("CTA experience demo i18n", "demo", "present", 'data-i18n="demo.experience.cta"'),
@@ -157,8 +169,8 @@ CHECKS = [
      "add(s.contradiction?t("),
     ("assets version m experience", "experience", "present", "style.css?v=20261222m"),
     ("demo journey aria ES", "i18n", "present", '"demo.journey.aria":"Recorrido"'),
-    ("assets version 20261223a home", "home", "present", "assets/i18n.js?v=20261223a"),
-    ("assets version 20261223a demo", "demo", "present", "assets/i18n.js?v=20261223a"),
+    ("assets version 20261223b home", "home", "present", "assets/i18n.js?v=20261223b"),
+    ("assets version 20261223b demo", "demo", "present", "assets/i18n.js?v=20261223b"),
     ("saved-cycle reset visible in notice", "cycle", "present", "exec-reset-top"),
     ("IP footer not redundant long notice", "all", "absent", "elementos originales sin autorización previa y expresa de Ana Ventura, salvo los usos permitidos"),
     # Forbidden stale / over-claiming text, checked on every route incl. README.
@@ -268,6 +280,24 @@ CHECKS = [
 ]
 
 
+# (criterion, route, earlier needle, later needle): home comprehension order
+# problema -> propuesta -> resultado -> tesis/tecnología -> producto LSI.
+ORDER_CHECKS = [
+    ("home order problem before proposal", "home",
+     "1 · El problema: conocimiento fragmentado", "2 · La propuesta: conectar la realidad"),
+    ("home order proposal before result", "home",
+     "2 · La propuesta: conectar la realidad", "3 · El resultado: inteligencia contextual y verificable"),
+    ("home order result before thesis", "home",
+     "3 · El resultado: inteligencia contextual y verificable", 'data-i18n="live.thesis.h"'),
+    ("home order thesis before LSI product", "home",
+     'data-i18n="live.thesis.h"', 'data-i18n="live.product.h"'),
+    ("home order EN problem before proposal", "i18n",
+     "1 · The problem: fragmented knowledge", "2 · The proposal: connecting reality"),
+    ("home order EN proposal before result", "i18n",
+     "2 · The proposal: connecting reality", "3 · The result: contextual, verifiable intelligence"),
+]
+
+
 def fetch(url: str, timeout: float = 20.0) -> tuple[int, bytes]:
     req = urllib.request.Request(url, headers={
         "Cache-Control": "no-cache", "Pragma": "no-cache",
@@ -314,6 +344,12 @@ def run_once(base: str, commit: str, local_root: Path | None) -> list[dict]:
             ok = found if kind == "present" else not found
             results.append({"criterion": f"{criterion} [{name}]", "pass": ok,
                             "detail": f"{kind}: {needle!r}"})
+    for criterion, route, earlier, later in ORDER_CHECKS:
+        text = texts.get(route, "")
+        i, j = text.find(earlier), text.find(later)
+        results.append({"criterion": f"{criterion} [{route}]",
+                        "pass": i != -1 and j != -1 and i < j,
+                        "detail": f"positions {i} < {j}"})
     return results
 
 
