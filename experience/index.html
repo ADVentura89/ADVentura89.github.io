@@ -15,7 +15,7 @@
 .event-log{height:310px;overflow:auto;display:flex;flex-direction:column-reverse;gap:.6rem}.event{border-left:3px solid var(--acc2);padding:.5rem .7rem;background:#0b1020;border-radius:0 8px 8px 0;font-size:.92rem}.event small{display:block;margin-bottom:.2rem}
 .progress-track{height:10px;background:#26304d;border-radius:20px;overflow:hidden}.progress-track span{display:block;height:100%;width:8%;background:var(--acc);transition:width .35s}
 .levels{display:grid;grid-template-columns:repeat(3,1fr);gap:.7rem}.level{border:1px solid var(--line);border-radius:12px;padding:.8rem}.level strong{display:block;color:var(--acc)}
-@media(max-width:760px){.experience-shell{grid-template-columns:1fr}.event-log{height:240px}.levels{grid-template-columns:1fr}.stats{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){.experience-shell{grid-template-columns:minmax(0,1fr)}.experience-shell>*{min-width:0}.event-log{height:240px}.levels{grid-template-columns:minmax(0,1fr)}.stats{grid-template-columns:minmax(0,1fr)}.stat{display:flex;align-items:center;gap:.75rem}.stat strong{min-width:1.5rem}}
 </style><!-- Cloudflare Web Analytics --><script type='module' src='https://static.cloudflareinsights.com/beacon.min.js' data-cf-beacon='{"token": "dfa38004ec384f8cbf4a931156e8f282"}'></script><!-- End Cloudflare Web Analytics -->
 </head>
 <body>
